@@ -18,7 +18,9 @@
 .ooo-cfg__btn[disabled]{opacity:.5}
 .ooo-cfg__msg{font-size:13px;margin-top:8px;min-height:18px}
 /* the theme's own buy controls are hidden only once the configurator is on the page */
-body.ooo-cfg-on salla-add-product-button,body.ooo-cfg-on salla-quick-buy,body.ooo-cfg-on salla-quantity-input{display:none!important}
+body.ooo-cfg-on salla-add-product-button,body.ooo-cfg-on salla-quick-buy,body.ooo-cfg-on salla-quantity-input,body.ooo-cfg-on form.product-form{display:none!important}
+body.ooo-cfg-gallery .product-gallery salla-slider{display:none!important}
+.product-gallery .ooo-cfg__media{width:100%;direction:rtl;margin-bottom:24px}
 .ooo-cfg__stage{position:relative}
 .ooo-cfg__img{display:block;width:100%;height:auto;background:#EDE2D1}
 .ooo-cfg__views{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
@@ -29,3 +31,4 @@ body.ooo-cfg-on salla-add-product-button,body.ooo-cfg-on salla-quick-buy,body.oo
 .ooo-d{font-size:12px;color:rgba(42,15,30,.6);direction:ltr;unicode-bidi:isolate}
 .ooo-d:empty{display:none}
 .ooo-cfg [hidden]{display:none!important}
+.ooo-cfg__media [hidden]{display:none!important}

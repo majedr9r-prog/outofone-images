@@ -133,11 +133,11 @@
     if (mat) s += '<rect x="' + (x0 + mat * k) + '" y="' + (y0 + mat * k) + '" width="' + pw * k + '" height="' + ph * k + '" fill="none" stroke="rgba(0,0,0,.25)" stroke-width="1.2"/>';
     s += '<rect x="' + x0 + '" y="' + y0 + '" width="' + iw + '" height="' + ih + '" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/>';
     s += '</svg>';
-    box.querySelector('.ooo-cfg__art').innerHTML = s;
+    document.querySelector('.ooo-cfg__art').innerHTML = s;
     // photographic views + price hints on the chips
     var no = (productName().match(/work\s*no\.?\s*(\d{3})/i) || [])[1];
     var useMock = CFG.mockBase && no && S.view !== 'SIZE';
-    var im = box.querySelector('.ooo-cfg__img'), wall = box.querySelector('.ooo-cfg__wall');
+    var im = document.querySelector('.ooo-cfg__img'), wall = document.querySelector('.ooo-cfg__wall');
     if (useMock) {
       im.src = CFG.mockBase + 'w' + no + '/' + no + '_' + fid() + '_' + S.mat + '_' + CFG.matNames[S.mat] + '_' + S.view + '.jpg';
       im.alt = f.label + '، ' + (mat ? 'مات ' + matLabel(S.mat) : 'بدون مات') + ' · ' + viewLabel(S.view);
@@ -152,7 +152,7 @@
       if (g === 'glass' && id === 'matte') n = p.glass;
       d.textContent = n ? '+' + n.toLocaleString('en-US') : '';
     });
-    box.querySelector('.ooo-cfg__dims').textContent =
+    document.querySelector('.ooo-cfg__dims').textContent =
       'الصورة ' + ltr(pw + '×' + ph) + ' سم · مع البرواز تقريبًا ' + ltr(Math.round(W) + '×' + Math.round(H)) + ' سم';
     var base = basePrice(), ex = extra();
     box.querySelector('.ooo-cfg__price').textContent = base != null ? sar(base + ex) : (ex ? '+' + sar(ex) : '');
@@ -206,19 +206,23 @@
       '<div class="ooo-cfg__buy"><span class="ooo-cfg__price" aria-live="polite"></span>' +
       '<button type="button" class="ooo-cfg__btn">أضف للسلة</button></div>' +
       '<p class="ooo-cfg__msg" role="status" aria-live="polite"></p>';
-    var anchor = q('salla-add-product-button') || q('.product-form') || q('h1');
-    var host = anchor.closest('form') || anchor.parentNode;
-    host.parentNode.insertBefore(box, host);
+    // place: options above the theme's description; pictures in the theme's gallery column (Raed theme)
+    var desc = q('.product__description'), form = q('form.product-form');
+    var anchor = desc || form || (q('salla-add-product-button') && q('salla-add-product-button').closest('form')) || q('h1');
+    anchor.parentNode.insertBefore(box, anchor);
+    var gallery = q('.product-gallery');
+    if (gallery) { gallery.insertBefore(box.querySelector('.ooo-cfg__media'), gallery.firstChild); document.body.classList.add('ooo-cfg-gallery'); }
     document.body.classList.add('ooo-cfg-on');
     box.addEventListener('change', function (e) {
       var n = e.target.name; if (!n || n.indexOf('ooo-') !== 0) return;
       S[n.slice(4)] = e.target.value; draw(box, img);
     });
     box.querySelector('.ooo-cfg__btn').addEventListener('click', function () { addToCart(box); });
-    box.addEventListener('click', function (e) {
+    var media = document.querySelector('.ooo-cfg__media');
+    media.addEventListener('click', function (e) {
       var b = e.target.closest('[data-view]'); if (!b) return;
       S.view = b.getAttribute('data-view');
-      [].forEach.call(box.querySelectorAll('[data-view]'), function (x) { x.setAttribute('aria-pressed', x === b); });
+      [].forEach.call(media.querySelectorAll('[data-view]'), function (x) { x.setAttribute('aria-pressed', x === b); });
       draw(box, img);
     });
     if (!CFG.mockBase) S.view = 'SIZE';
