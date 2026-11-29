@@ -155,8 +155,6 @@
       if (g === 'glass' && id === 'matte') n = p.glass;
       d.textContent = n ? '+' + n.toLocaleString('en-US') : '';
     });
-    document.querySelector('.ooo-cfg__dims').textContent =
-      'الصورة ' + ltr(pw + '×' + ph) + ' سم · مع البرواز تقريبًا ' + ltr(Math.round(W) + '×' + Math.round(H)) + ' سم';
     var base = basePrice(), ex = extra();
     box.querySelector('.ooo-cfg__price').textContent = base != null ? sar(base + ex) : (ex ? '+' + sar(ex) : '');
     var ready = S.frame && S.paper, btn = box.querySelector('.ooo-cfg__btn');
@@ -164,7 +162,9 @@
   }
 
   function matLabel(id) { return CFG.mats.filter(function (m) { return m.id === id; })[0].label; }
-  var VIEWS = [{ id: 'STUDIO', label: 'اللوحة' }, { id: 'DETAIL', label: 'التفاصيل' }, { id: 'ROOM', label: 'في الغرفة' }, { id: 'SIZE', label: 'بالمقاس' }];
+  var VIEWS = [{ id: 'STUDIO', label: 'اللوحة' }, { id: 'DETAIL', label: 'التفاصيل' }, { id: 'ROOM', label: 'في الغرفة' }, { id: 'SIZE', label: 'معاينة' }];
+  // no «بالمقاس» button: previews are one size only, and sizes are never shown on the pictures (Majed, 29 Nov 2026)
+  var VIEW_BTNS = VIEWS.filter(function (v) { return v.id !== 'SIZE'; });
   function viewLabel(id) { return VIEWS.filter(function (v) { return v.id === id; })[0].label; }
   function group(name, label, items, cur, sw) {
     var h = '<fieldset class="ooo-cfg__g"><legend>' + label + '</legend>' +
@@ -198,10 +198,10 @@
     box.innerHTML =
       '<div class="ooo-cfg__media"><div class="ooo-cfg__stage"><img class="ooo-cfg__img" alt="" hidden>' +
       '<div class="ooo-cfg__wall"><div class="ooo-cfg__art"></div></div></div>' +
-      (CFG.mockBase ? '<div class="ooo-cfg__views" role="group" aria-label="طريقة العرض">' + VIEWS.map(function (v) {
+      (CFG.mockBase ? '<div class="ooo-cfg__views" role="group" aria-label="طريقة العرض">' + VIEW_BTNS.map(function (v) {
         return '<button type="button" data-view="' + v.id + '" aria-pressed="' + (v.id === S.view) + '">' + v.label + '</button>';
-      }).join('') + '</div><p class="ooo-cfg__hint">الصور توضّح البرواز والمات، والمقاس الحقيقي تشوفه في «بالمقاس».</p>' : '') +
-      '<p class="ooo-cfg__dims"></p></div>' +
+      }).join('') + '</div><p class="ooo-cfg__hint">الصور معاينة بمقاس واحد عشان توضّح البرواز والمات، والمقاس اللي تختاره ما يتغيّر فيها.</p>' : '') +
+      '</div>' +
       '<div class="ooo-cfg__form">' +
       group('size', 'المقاس', sizes, S.size) +
       group('frame', 'البرواز · خشب إيطالي من Albor', CFG.frames, S.frame, true) +
