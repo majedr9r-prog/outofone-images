@@ -1,0 +1,31 @@
+/* out of one: frame & mat configurator (draft v1) */
+.ooo-cfg{direction:rtl;margin:0 0 24px;color:#2A0F1E}
+.ooo-cfg__wall{background:#EDE2D1;padding:28px 18px;display:flex;justify-content:center}
+.ooo-cfg__art{width:100%;max-width:360px}
+.ooo-cfg__art svg{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 18px rgba(42,15,30,.22)) drop-shadow(0 3px 4px rgba(42,15,30,.18))}
+.ooo-cfg__dims{font-size:13px;color:rgba(42,15,30,.65);margin:8px 0 14px;text-align:center}
+.ooo-cfg__g{border:0;margin:0 0 14px;padding:0}
+.ooo-cfg__g legend{font-size:14px;margin-bottom:6px;padding:0}
+.ooo-cfg__opts{display:flex;flex-wrap:wrap;gap:8px}
+.ooo-cfg__opts input{position:absolute;opacity:0;width:1px;height:1px}
+.ooo-cfg__opts label{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid rgba(42,15,30,.28);border-radius:999px;cursor:pointer;font-size:14px;background:#FBF6EE}
+.ooo-cfg__opts input:checked+label{border-color:#3B172A;box-shadow:inset 0 0 0 1px #3B172A;background:#fff}
+.ooo-cfg__opts input:focus-visible+label{outline:3px solid #3B172A;outline-offset:2px}
+.ooo-sw{width:18px;height:18px;border-radius:50%;border:1px solid rgba(0,0,0,.25)}
+.ooo-cfg__buy{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:6px}
+.ooo-cfg__price{font-size:20px}
+.ooo-cfg__btn{min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#3B172A;color:#F3E7D5;font-size:16px;cursor:pointer}
+.ooo-cfg__btn[disabled]{opacity:.5}
+.ooo-cfg__msg{font-size:13px;margin-top:8px;min-height:18px}
+/* the theme's own buy controls are hidden only once the configurator is on the page */
+body.ooo-cfg-on salla-add-product-button,body.ooo-cfg-on salla-quick-buy,body.ooo-cfg-on salla-quantity-input{display:none!important}
+.ooo-cfg__stage{position:relative}
+.ooo-cfg__img{display:block;width:100%;height:auto;background:#EDE2D1}
+.ooo-cfg__views{display:flex;gap:6px;margin:10px 0 4px;flex-wrap:wrap}
+.ooo-cfg__views button{min-height:40px;padding:0 14px;border:1px solid rgba(42,15,30,.28);border-radius:999px;background:#FBF6EE;color:#2A0F1E;font:inherit;font-size:13px;cursor:pointer}
+.ooo-cfg__views button[aria-pressed="true"]{border-color:#3B172A;box-shadow:inset 0 0 0 1px #3B172A;background:#fff}
+.ooo-cfg__hint{font-size:12px;color:rgba(42,15,30,.6);margin:2px 0 0}
+.ooo-cfg__note{font-size:12.5px;line-height:1.7;color:rgba(42,15,30,.68);margin:0 0 8px}
+.ooo-d{font-size:12px;color:rgba(42,15,30,.6);direction:ltr;unicode-bidi:isolate}
+.ooo-d:empty{display:none}
+.ooo-cfg [hidden]{display:none!important}
