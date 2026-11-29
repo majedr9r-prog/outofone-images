@@ -84,7 +84,15 @@
     var b = q('salla-add-product-button[product-id]'); if (b) return b.getAttribute('product-id');
     var i = q('form input[name="id"]'); return i ? i.value : null;
   }
-  function basePrice() {
+  // the theme's price under the title (Raed theme): it shows the live total, so read the base price once and keep it
+  function topPriceEl() {
+    return [].filter.call(document.querySelectorAll('p.font-bold.text-xl'), function (p) {
+      return !p.closest('.hidden') && !p.closest('.ooo-cfg') && p.querySelector('.sicon-sar');
+    })[0];
+  }
+  var BASE = null;
+  function basePrice() { if (BASE == null) BASE = readBase(); return BASE; }
+  function readBase() {
     var m = q('meta[property="product:price:amount"]'); if (m) return parseFloat(m.content);
     var p = q('.total-price, .price, [data-price]'); if (!p) return null;
     var n = parseFloat(p.textContent.replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }).replace(/[^\d.]/g, ''));
@@ -156,6 +164,8 @@
       d.textContent = n ? '+' + n.toLocaleString('en-US') : '';
     });
     var base = basePrice(), ex = extra();
+    var tp = topPriceEl(), tn = tp && tp.firstChild;
+    if (base != null && tn && tn.nodeType === 3) { var tv = (base + ex).toLocaleString('en-US') + ' '; if (tn.nodeValue !== tv) tn.nodeValue = tv; }
     box.querySelector('.ooo-cfg__price').textContent = base != null ? sar(base + ex) : (ex ? '+' + sar(ex) : '');
     var ready = S.frame && S.paper, btn = box.querySelector('.ooo-cfg__btn');
     btn.disabled = !ready; btn.textContent = ready ? 'أضف للسلة' : (!S.frame ? 'اختر البرواز' : 'اختر الورق');
@@ -232,6 +242,18 @@
       draw(box, img);
     });
     if (!CFG.mockBase) S.view = 'SIZE';
+    // what the base price is, under the theme's price (Majed, 30 Nov 2026)
+    var tp = topPriceEl(), b = basePrice();
+    if (tp && b != null && !document.querySelector('.ooo-cfg__base')) {
+      var row = tp.closest('.mb-2\\.5') || tp.parentNode;
+      var note = document.createElement('p');
+      note.className = 'ooo-cfg__base';
+      note.setAttribute('style', 'margin:0 0 16px;font-size:13px;line-height:1.7;color:rgba(42,15,30,.65);white-space:normal');
+      var s0 = CFG.sizes[0], s0t = land ? s0.b + '×' + s0.a : s0.a + '×' + s0.b;   // dir=ltr span: the isolate marks don't hold here
+      note.innerHTML = b.toLocaleString('en-US') + ' ريال هو سعر الصورة بالورق العادي (نص لمعة) مقاس <span dir="ltr" style="unicode-bidi:isolate">' + s0t +
+        '</span> سم، مع برواز رفيع وقزاز عادي. أي اختيار ثاني يضاف فرقه على السعر.';
+      row.parentNode.insertBefore(note, row.nextSibling);
+    }
     draw(box, img);
   }
 
