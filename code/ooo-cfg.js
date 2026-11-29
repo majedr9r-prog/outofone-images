@@ -183,7 +183,7 @@
     if (!CFG.match.test(productName())) return;
     var src = photoUrl(); if (!src) return;
     var pre = new Image(), done = false;   // no crossOrigin: we only need the size, never the pixels
-    function go(w, h) { if (done) return; done = true; mount({ src: src, w: w, h: h }); }
+    function go(w, h) { if (done) return; done = true; var img = { src: src, w: w, h: h }; mount(img); guard(img); }
     pre.onload = function () { go(pre.naturalWidth || 2, pre.naturalHeight || 3); };
     pre.onerror = function () { go(2, 3); };
     setTimeout(function () { go(pre.naturalWidth || 2, pre.naturalHeight || 3); }, 4000);   // never leave the page without options
@@ -258,6 +258,23 @@
     lines.forEach(function (l) { chain = chain.then(function () { return salla.cart.addItem(l); }); });
     chain.then(function () { window.location.href = (salla.url && salla.url.get) ? salla.url.get('cart') : '/cart'; })
       .catch(function () { btn.disabled = false; msg.textContent = 'صار خطأ، جرّب مرة ثانية أو كلمنا.'; });
+  }
+
+  /* The theme can re-render the product block after we mount (seen on the live store when the
+     code runs early), which wipes our box. Watch for that and put it back, keeping the choices. */
+  function guard(img) {
+    var tries = 0, t = null;
+    function check() {
+      t = null;
+      var box = document.querySelector('section.ooo-cfg'), media = document.querySelector('.ooo-cfg__media');
+      if (box && box.isConnected && media && media.isConnected) return;
+      if (++tries > 30) { obs.disconnect(); return; }
+      if (box) box.remove(); if (media) media.remove();
+      try { mount(img); } catch (e) { if (window.console) console.warn('ooo-cfg remount', e); }
+    }
+    var obs = new MutationObserver(function () { if (!t) t = setTimeout(check, 60); });
+    obs.observe(document.body, { childList: true, subtree: true });
+    setTimeout(function () { obs.disconnect(); }, 30000);
   }
 
   function safeBuild() { try { build(); } catch (e) { if (window.console) console.warn('ooo-cfg', e); } }
