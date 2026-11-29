@@ -5,7 +5,7 @@
      (print size + mat + frame face, all in cm, one scale), the photo centre-cropped to the print size.
    - Shows the price of the chosen setup and adds the artwork (quantity 1) plus the chosen add-on
      products to the cart. The artwork itself has no Salla options, so it can only ever sell once.
-   - Mockups: github.com/majedr9r-prog/outofone-images via jsDelivr. Add-on ids: see store/product-001-live-state.md.
+   - Installed inline in the theme JS (no external script). Mockups: github.com/majedr9r-prog/outofone-images via jsDelivr, raw.githubusercontent as fallback. Add-on ids: see store/product-001-live-state.md.
    ========================================================================== */
 (function () {
   'use strict';
@@ -139,6 +139,9 @@
     var useMock = CFG.mockBase && no && S.view !== 'SIZE';
     var im = document.querySelector('.ooo-cfg__img'), wall = document.querySelector('.ooo-cfg__wall');
     if (useMock) {
+      im.onerror = function () {   // second host if jsDelivr can't be reached
+        if (im.src.indexOf('cdn.jsdelivr.net/gh/') > -1) im.src = im.src.replace(/cdn\.jsdelivr\.net\/gh\/([^\/]+)\/([^@]+)@([^\/]+)\//, 'raw.githubusercontent.com/$1/$2/$3/');
+      };
       im.src = CFG.mockBase + 'w' + no + '/' + no + '_' + fid() + '_' + S.mat + '_' + CFG.matNames[S.mat] + '_' + S.view + '.jpg';
       im.alt = f.label + '، ' + (mat ? 'مات ' + matLabel(S.mat) : 'بدون مات') + ' · ' + viewLabel(S.view);
     }
