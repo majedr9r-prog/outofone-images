@@ -41,15 +41,15 @@
       { id: 'edition', label: 'مطفي (Edition)' }
     ],
     glass: [
-      { id: 'std', label: 'قزاز عادي (مع كل لوحة)' },
-      { id: 'matte', label: 'قزاز ما يعكس' }
+      { id: 'std', label: 'القزاز الأساسي' },
+      { id: 'matte', label: 'القزاز المطفي' }
     ],
     notes: {
       size: 'المقاس للصورة نفسها، والمات والبرواز يزيدون عليه. الطبعة تعبّي المقاس كامل، فممكن ينقص شي بسيط من أطراف الصورة.',
       frame: 'خشب إيطالي من Albor، مصنوع في توسكانا. الرفيع وجهه 2 سم، والعريض 4.3 سم، والبلوط طبيعي بعمق 4 سم.',
       mat: 'المات هو المساحة المحيطة بالصورة داخل البرواز. يعطيها مسافة ويخلي العين تروح لها. عرضه 5 سم من كل جهة.',
-      paper: 'نص لمعة (Luster) ورق 310 جرام، ألوانه غنية ولمعته خفيفة، ويجي مع اللوحة. المطفي (Edition) بدون لمعة، وملمسه هادي.',
-      glass: 'كل لوحة يجيها قزاز. القزاز اللي ما يعكس يقلّل لمعة الضوء والشبابيك عليه.'
+      paper: 'الورقين وزنهم 310 جرام. الجرام هو وزن المتر المربع من الورق، وكل ما زاد صار الورق أسمك وأمتن (ورق الطابعة العادي 80 جرام). نص لمعة (Luster) هو الورق العادي ويجي مع اللوحة: ألوانه غنية ولمعته خفيفة. المطفي (Edition) بدون لمعة، وملمسه هادي.',
+      glass: 'القزاز الأساسي يجي مع كل لوحة. القزاز المطفي ما يعكس الإضاءة، فما تشوف لمعة الشبابيك واللمبات على الصورة.'
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
@@ -250,8 +250,8 @@
       note.className = 'ooo-cfg__base';
       note.setAttribute('style', 'margin:0 0 16px;font-size:13px;line-height:1.7;color:rgba(42,15,30,.65);white-space:normal');
       var s0 = CFG.sizes[0], s0t = land ? s0.b + '×' + s0.a : s0.a + '×' + s0.b;   // dir=ltr span: the isolate marks don't hold here
-      note.innerHTML = b.toLocaleString('en-US') + ' ريال هو سعر الصورة بالورق العادي (نص لمعة) مقاس <span dir="ltr" style="unicode-bidi:isolate">' + s0t +
-        '</span> سم، مع برواز رفيع وقزاز عادي. أي اختيار ثاني يضاف فرقه على السعر.';
+      note.innerHTML = 'السعر الأولي يشمل: الصورة بالورق العادي (نص لمعة) مقاس <span dir="ltr" style="unicode-bidi:isolate">' + s0t +
+        '</span> سم، مع برواز رفيع والقزاز الأساسي. أي اختيار ثاني يضاف فرقه على السعر.';
       row.parentNode.insertBefore(note, row.nextSibling);
     }
     draw(box, img);
