@@ -48,7 +48,7 @@
       size: 'المقاس للصورة نفسها، والمات والبرواز يزيدون عليه. الطبعة تعبّي المقاس كامل، فممكن ينقص شي بسيط من أطراف الصورة.',
       frame: 'خشب إيطالي من Albor، مصنوع في توسكانا. الرفيع وجهه 2 سم، والعريض 4.3 سم، والبلوط طبيعي بعمق 4 سم.',
       mat: 'المات هو المساحة المحيطة بالصورة داخل البرواز. يعطيها مسافة ويخلي العين تروح لها. عرضه 5 سم من كل جهة.',
-      paper: 'Photo Luster نص لمعة 310 جرام: ألوان غنية ولمعة خفيفة، وهو الأساسي. Edition مطفي: بدون لمعة، ملمس هادي.',
+      paper: 'نص لمعة (Luster) ورق 310 جرام، ألوانه غنية ولمعته خفيفة، ويجي مع اللوحة. المطفي (Edition) بدون لمعة، وملمسه هادي.',
       glass: 'كل لوحة يجيها قزاز. القزاز اللي ما يعكس يقلّل لمعة الضوء والشبابيك عليه.'
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
@@ -200,7 +200,7 @@
       '<div class="ooo-cfg__wall"><div class="ooo-cfg__art"></div></div></div>' +
       (CFG.mockBase ? '<div class="ooo-cfg__views" role="group" aria-label="طريقة العرض">' + VIEW_BTNS.map(function (v) {
         return '<button type="button" data-view="' + v.id + '" aria-pressed="' + (v.id === S.view) + '">' + v.label + '</button>';
-      }).join('') + '</div><p class="ooo-cfg__hint">الصور معاينة بمقاس واحد عشان توضّح البرواز والمات، والمقاس اللي تختاره ما يتغيّر فيها.</p>' : '') +
+      }).join('') + '</div><p class="ooo-cfg__hint">المعاينة بمقاس واحد، عشان تشوف شكل البرواز والمات. المقاس اللي تختاره يوصلك بحجمه الحقيقي.</p>' : '') +
       '</div>' +
       '<div class="ooo-cfg__form">' +
       group('size', 'المقاس', sizes, S.size) +
