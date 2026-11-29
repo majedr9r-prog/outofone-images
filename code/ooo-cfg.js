@@ -179,8 +179,11 @@
     if (!document.body.classList.contains('product-single') && !q('salla-add-product-button')) return;
     if (!CFG.match.test(productName())) return;
     var src = photoUrl(); if (!src) return;
-    var pre = new Image(); pre.crossOrigin = 'anonymous';
-    pre.onload = function () { mount({ src: src, w: pre.naturalWidth, h: pre.naturalHeight }); };
+    var pre = new Image(), done = false;   // no crossOrigin: we only need the size, never the pixels
+    function go(w, h) { if (done) return; done = true; mount({ src: src, w: w, h: h }); }
+    pre.onload = function () { go(pre.naturalWidth || 2, pre.naturalHeight || 3); };
+    pre.onerror = function () { go(2, 3); };
+    setTimeout(function () { go(pre.naturalWidth || 2, pre.naturalHeight || 3); }, 4000);   // never leave the page without options
     pre.src = src;
   }
 
