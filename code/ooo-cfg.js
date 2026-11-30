@@ -55,7 +55,7 @@
     matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', HW6500: 'Red' },
     prices: {                                  // added to the artwork's base price (807), SAR
       frame: { '40x50': { thin: 0, oak: 92, wide: 172 }, '50x70': { thin: 184, oak: 300, wide: 398 }, '70x90': { thin: 431, oak: 579, wide: 701 } },
-      mat: 87,
+      mat: 107,
       paper: { '40x50': 71, '50x70': 124, '70x90': 225 },
       glass: 150
     },
