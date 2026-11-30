@@ -264,7 +264,7 @@
       note.className = 'ooo-cfg__base';
       note.setAttribute('style', 'margin:0 0 16px;font-size:13px;line-height:1.7;color:rgba(42,15,30,.65);white-space:normal');
       var s0 = CFG.sizes[0], s0t = land ? s0.b + '×' + s0.a : s0.a + '×' + s0.b;   // dir=rtl span: width on the right, read first
-      note.innerHTML = 'السعر الأولي يشمل: الصورة بالورق العادي (نص لمعة) مقاس <span dir="rtl" style="unicode-bidi:isolate">' + s0t +
+      note.innerHTML = 'السعر الأولي يشمل: الصورة بالورق العادي (نص لمعة) مقاس <span dir="rtl" style="unicode-bidi:isolate;white-space:nowrap">' + s0t +
         '</span> سم، مع برواز رفيع والقزاز الأساسي. أي اختيار ثاني يضاف فرقه على السعر.';
       row.parentNode.insertBefore(note, row.nextSibling);
     }
