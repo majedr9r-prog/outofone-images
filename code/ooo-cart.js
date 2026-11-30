@@ -43,7 +43,12 @@
       if (/^اختر/.test(val)) val = '';
       var box = s.querySelector('.ooo-addon__val');
       if (!box && a) { box = document.createElement('span'); box.className = 'ooo-addon__val'; a.parentNode.appendChild(box); }
-      if (box && box.textContent !== val) box.textContent = val;
+      if (box && box.getAttribute('data-v') !== val) {
+        // keep sizes like 50×70 in reading order inside the RTL line
+        box.setAttribute('data-v', val);
+        box.innerHTML = val.replace(/&/g, '&amp;').replace(/</g, '&lt;')
+          .replace(/(\d+\s*×\s*\d+)/g, '<span dir="ltr" style="unicode-bidi:isolate">$1</span>');
+      }
     });
     // the artwork row just above the add-ons keeps the dividing line under the group
     secs.forEach(function (s, i) {
