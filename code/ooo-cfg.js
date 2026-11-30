@@ -22,7 +22,7 @@
     frames: [
       { id: 'F1', label: 'أسود مطفي رفيع',  group: 'thin', color: '#252422', faceCm: 2 },
       { id: 'F2', label: 'أبيض مطفي رفيع',  group: 'thin', color: '#EFE6D9', faceCm: 2 },
-      { id: 'F6', label: 'عنابي ساتان',      group: 'thin', color: '#571E21', faceCm: 2 },
+      { id: 'F6', label: 'عنابي ساتان رفيع', group: 'thin', color: '#571E21', faceCm: 2 },
       { id: 'F3', label: 'بلوط طبيعي',      group: 'oak',  color: '#D0A97F', faceCm: 2, grain: true },
       { id: 'F4', label: 'أسود مطفي عريض',  group: 'wide', color: '#262623', faceCm: 4.3 },
       { id: 'F5', label: 'أبيض مطفي عريض',  group: 'wide', color: '#EEE3D3', faceCm: 4.3 }
