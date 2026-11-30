@@ -42,13 +42,12 @@
     ],
     glass: [
       { id: 'std', label: 'القزاز الأساسي' },
-      { id: 'matte', label: 'القزاز المطفي' }
+      { id: 'matte', label: 'القزاز المطفي', tip: 'ما يعكس الإضاءة.' }
     ],
     notes: {
       size: 'هذا مقاس الصورة المطبوعة، بدون زيادة المات والبرواز.',
       mat: 'المات هو المساحة المحيطة بالصورة داخل البرواز. يبرز الصورة ويزيد جماليتها.',
       paper: 'ورق فرنسي فاخر مخصص لطباعة الأعمال الفنية من Canson.',
-      glass: 'القزاز الأساسي يجي مع كل لوحة. القزاز المطفي ما يعكس الإضاءة، فما تشوف لمعة الشبابيك واللمبات على الصورة.'
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
@@ -154,7 +153,7 @@
     }
     im.hidden = !useMock; wall.hidden = !!useMock;
     [].forEach.call(box.querySelectorAll('.ooo-cfg__ftip'), function (ft) {   // phones: the chosen option's details
-      var g = ft.getAttribute('data-g'), list = g === 'paper' ? CFG.papers : CFG.frames;
+      var g = ft.getAttribute('data-g'), list = g === 'paper' ? CFG.papers : g === 'glass' ? CFG.glass : CFG.frames;
       var sel = list.filter(function (x) { return x.id === S[g]; })[0], tv = sel && sel.tip ? sel.tip : '';
       if (ft.textContent !== tv) ft.textContent = tv;
     });
