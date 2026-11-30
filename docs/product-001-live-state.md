@@ -1,8 +1,8 @@
-# work no. 001: what is in Salla now (checked 29 Nov 2026, 21:59; updated 30 Nov 2026, 16:55)
+# work no. 001: what is in Salla now (checked 29 Nov 2026, 21:59; updated 30 Nov 2026, 17:35)
 
 ## Update 30 Nov 2026
 - **Renamed** to «بين النخيل، مملكة · work no. 001» (owner, 16:49; comma added 17:00). The slug `بين-النخيل-مملكة` and the ALT texts have no comma (Salla ALT rejects punctuation). Changed: product name, description first line, SEO title, URL slug (`/بين-النخيل-مملكة/p201813095`), the ALT text of the four photos that had the name, the home-page wall entry (theme JS `WORKS`), the posts/story/TikTok files and the thank-you card. Old links still open, because Salla finds the product by its number.
-- Status now: **hidden** for the 6 pm launch (owner, 16:20). In the theme JS the home wall entry is renamed `'x001'` so the wall shows three «soon» frames; rename it back to `'001'` when the product is published.
+- **Published 30 Nov 2026, 17:29** (owner: «ننزل الصورة»): status sale + web channel; home wall entry back to `'001'` (title «بين النخيل، مملكة», link `/بين-النخيل-مملكة/p201813095`). Checked live: home wall card → product page, configurator, price 807 → 1,078 for 50×70 burgundy satin + sand mat, cart shows the artwork with its add-ons as sub-lines; the test cart was emptied.
 - Add-ons now have **max 1 per order** each. Salla shows this as «أقصى كمية لكل عميل», but it is the per-order limit. There are no lifetime limits (no «قيود المنتج»), so a returning customer can buy another frame with another work.
 - Category «لوحات فوتوغرافية» (33270643) and tags were added for Salla's quality score (83%); the tag links and the header category link are hidden by `code/ooo-hide.js`.
 - SKU is OOO-001 (the SKU row is hidden on the page by `ooo-nosku`).
