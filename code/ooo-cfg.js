@@ -20,12 +20,12 @@
     // F1–F6 and the Hampton mat codes as in the approved mockup set (DSCF0282-Mockups-126);
     // face widths from its notes, colours sampled from its renders (digital approximations).
     frames: [
-      { id: 'F1', label: 'أسود مطفي رفيع',  group: 'thin', color: '#252422', faceCm: 2 },
-      { id: 'F2', label: 'أبيض مطفي رفيع',  group: 'thin', color: '#EFE6D9', faceCm: 2 },
-      { id: 'F6', label: 'عنابي ساتان رفيع', group: 'thin', color: '#571E21', faceCm: 2 },
-      { id: 'F3', label: 'بلوط طبيعي',      group: 'oak',  color: '#D0A97F', faceCm: 2, grain: true },
-      { id: 'F4', label: 'أسود مطفي عريض',  group: 'wide', color: '#262623', faceCm: 4.3 },
-      { id: 'F5', label: 'أبيض مطفي عريض',  group: 'wide', color: '#EEE3D3', faceCm: 4.3 }
+      { id: 'F1', label: 'أسود مطفي رفيع',  group: 'thin', color: '#252422', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F2', label: 'أبيض مطفي رفيع',  group: 'thin', color: '#EFE6D9', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F6', label: 'عنابي ساتان رفيع', group: 'thin', color: '#571E21', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F3', label: 'بلوط طبيعي',      group: 'oak',  color: '#D0A97F', faceCm: 2, grain: true, tip: 'خشب بلوط طبيعي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم وعمقه 4 سم.' },
+      { id: 'F4', label: 'أسود مطفي عريض',  group: 'wide', color: '#262623', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' },
+      { id: 'F5', label: 'أبيض مطفي عريض',  group: 'wide', color: '#EEE3D3', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' }
     ],
     mats: [
       { id: 'N',      label: 'بدون' },
@@ -46,7 +46,6 @@
     ],
     notes: {
       size: 'هذا مقاس الصورة المطبوعة، بدون زيادة المات والبرواز.',
-      frame: 'خشب إيطالي من Albor، مصنوع في توسكانا. الرفيع وجهه 2 سم، والعريض 4.3 سم، والبلوط طبيعي بعمق 4 سم.',
       mat: 'المات هو المساحة المحيطة بالصورة داخل البرواز. يعطيها مسافة ويخلي العين تروح لها. عرضه 5 سم من كل جهة.',
       paper: 'الورقين وزنهم 310 جرام. الجرام هو وزن المتر المربع من الورق، وكل ما زاد صار الورق أسمك وأمتن (ورق الطابعة العادي 80 جرام). نص لمعة (Luster) هو الورق العادي ويجي مع اللوحة: ألوانه غنية ولمعته خفيفة. المطفي (Edition) بدون لمعة، وملمسه هادي.',
       glass: 'القزاز الأساسي يجي مع كل لوحة. القزاز المطفي ما يعكس الإضاءة، فما تشوف لمعة الشبابيك واللمبات على الصورة.'
@@ -154,6 +153,8 @@
       im.alt = f.label + '، ' + (mat ? 'مات ' + matLabel(S.mat) : 'بدون مات') + ' · ' + viewLabel(S.view);
     }
     im.hidden = !useMock; wall.hidden = !!useMock;
+    var ft = box.querySelector('.ooo-cfg__ftip'), fsel = S.frame ? frameOf(S.frame) : null, ftv = fsel && fsel.tip ? fsel.tip : '';
+    if (ft && ft.textContent !== ftv) ft.textContent = ftv;
     var p = CFG.prices, sz = S.size;
     [].forEach.call(box.querySelectorAll('.ooo-d'), function (d) {
       var g = d.getAttribute('data-g'), id = d.getAttribute('data-id'), n = 0;
@@ -182,10 +183,13 @@
     items.forEach(function (it) {
       var id = 'ooo-' + name + '-' + it.id;
       h += '<input type="radio" name="ooo-' + name + '" id="' + id + '" value="' + it.id + '"' + (it.id === cur ? ' checked' : '') + '>' +
-        '<label for="' + id + '">' + (sw && it.color ? '<span class="ooo-sw" style="background:' + (it.grain ? '#D0A97F' : it.color) + '"></span>' : '') +
+        '<label for="' + id + '"' + (it.tip ? ' data-tip="' + esc(it.tip) + '"' : '') + '>' + (sw && it.color ? '<span class="ooo-sw" style="background:' + (it.grain ? '#D0A97F' : it.color) + '"></span>' : '') +
         esc(it.label) + '<span class="ooo-d" data-g="' + name + '" data-id="' + it.id + '"></span></label>';
     });
-    return h + '</div></fieldset>';
+    // frame details show on hover (desktop) or under the chips once chosen (phones) (Majed, 30 Nov 2026)
+    if (name === 'frame') h += '</div><p class="ooo-cfg__note ooo-cfg__ftip"></p>';
+    else h += '</div>';
+    return h + '</fieldset>';
   }
 
   function build() {
@@ -201,6 +205,14 @@
   }
 
   function mount(img) {
+    if (!document.getElementById('ooo-cfg-tip-css')) {
+      var tcs = document.createElement('style'); tcs.id = 'ooo-cfg-tip-css';
+      tcs.textContent = '.ooo-cfg__ftip:empty{display:none}' +
+        '@media (hover:hover){.ooo-cfg__ftip{display:none}.ooo-cfg label[data-tip]{position:relative}' +
+        '.ooo-cfg label[data-tip]:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 10px);right:0;width:max-content;max-width:260px;' +
+        'white-space:normal;text-align:right;background:#2A0F1E;color:#F3E7D5;font-size:12.5px;line-height:1.6;padding:8px 12px;border-radius:10px;z-index:20;pointer-events:none;box-shadow:0 6px 18px rgba(42,15,30,.18)}}';
+      document.head.appendChild(tcs);
+    }
     var land = img.w > img.h;
     var sizes = CFG.sizes.map(function (s) { return { id: s.id, label: ltr(land ? s.b + '×' + s.a : s.a + '×' + s.b) + ' سم' }; });
     var box = document.createElement('section');
