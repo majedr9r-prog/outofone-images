@@ -76,7 +76,11 @@
   - keep products hidden until the price is set from the print shop's written quote.
 
 ## Post (1080×1350) and story (1080×1920): the layout the owner likes
-- Ivory background. Small wordmark top-left: post x72 y64, 190 px wide; story x72 y250, 210 px wide.
+- Ivory background. Small wordmark top-left.
+- **Wordmark position is fixed (owner, 30 Nov 2026), always 190 px wide:**
+  - every 4:5 post (Instagram feed, 1080×1350): x72, y64.
+  - every 9:16 design (Instagram story **and** TikTok, 1080×1920): x200, y250. The story uses the TikTok spot so both look the same; the old story spot (x72 y250, 210 px) is retired.
+  - In 2× files (2160 wide) the same numbers doubled.
 - Photo shown **whole, with original colours and proportions, no text on it**. It sits in a 936 px wide column (x72–1008). Max height is 760 (post) or 980 (story).
 - **Under the photo**, 64 px gap, then a hairline rule across x72–1008. Under the rule:
   - right (RTL): **artwork title** in serif display, about 62 px; under it the **place taken** in sans, about 30 px, muted.
