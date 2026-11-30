@@ -74,7 +74,7 @@
   function q(s, r) { return (r || document).querySelector(s); }
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function sar(n) { return n.toLocaleString('en-US') + ' ر.س'; }
-  function ltr(t) { return '\u2066' + t + '\u2069'; }   // keeps 40×50 in reading order inside Arabic text
+  function ltr(t) { return '\u2067' + t + '\u2069'; }   // sizes read right-to-left like the Arabic around them: 40×50 shows as «50×40», width (40) on the right, read first (owner, 30 Nov 2026)
 
   function productName() { var h = q('h1'); return h ? h.textContent.trim() : document.title; }
   function productId() {
@@ -263,8 +263,8 @@
       var note = document.createElement('p');
       note.className = 'ooo-cfg__base';
       note.setAttribute('style', 'margin:0 0 16px;font-size:13px;line-height:1.7;color:rgba(42,15,30,.65);white-space:normal');
-      var s0 = CFG.sizes[0], s0t = land ? s0.b + '×' + s0.a : s0.a + '×' + s0.b;   // dir=ltr span: the isolate marks don't hold here
-      note.innerHTML = 'السعر الأولي يشمل: الصورة بالورق العادي (نص لمعة) مقاس <span dir="ltr" style="unicode-bidi:isolate">' + s0t +
+      var s0 = CFG.sizes[0], s0t = land ? s0.b + '×' + s0.a : s0.a + '×' + s0.b;   // dir=rtl span: width on the right, read first
+      note.innerHTML = 'السعر الأولي يشمل: الصورة بالورق العادي (نص لمعة) مقاس <span dir="rtl" style="unicode-bidi:isolate">' + s0t +
         '</span> سم، مع برواز رفيع والقزاز الأساسي. أي اختيار ثاني يضاف فرقه على السعر.';
       row.parentNode.insertBefore(note, row.nextSibling);
     }

@@ -44,10 +44,9 @@
       var box = s.querySelector('.ooo-addon__val');
       if (!box && a) { box = document.createElement('span'); box.className = 'ooo-addon__val'; a.parentNode.appendChild(box); }
       if (box && box.getAttribute('data-v') !== val) {
-        // keep sizes like 50×70 in reading order inside the RTL line
+        // sizes like 50×70 stay in the line's right-to-left order (width on the right), as on the product page
         box.setAttribute('data-v', val);
-        box.innerHTML = val.replace(/&/g, '&amp;').replace(/</g, '&lt;')
-          .replace(/(\d+\s*×\s*\d+)/g, '<span dir="ltr" style="unicode-bidi:isolate">$1</span>');
+        box.textContent = val;
       }
     });
     // the artwork row just above the add-ons keeps the dividing line under the group
