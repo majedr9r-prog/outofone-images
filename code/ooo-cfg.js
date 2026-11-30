@@ -37,8 +37,8 @@
       { id: 'HW6500', label: 'أحمر',        color: '#B91B34' }
     ],
     papers: [
-      { id: 'luster', label: 'نص لمعة (Luster)' },
-      { id: 'edition', label: 'مطفي (Edition)' }
+      { id: 'luster', label: 'Luster', tip: 'ورق نص لمعة، 310 جرام.' },
+      { id: 'edition', label: 'Edition', tip: 'ورق مطفي، 310 جرام.' }
     ],
     glass: [
       { id: 'std', label: 'القزاز الأساسي' },
@@ -47,7 +47,7 @@
     notes: {
       size: 'هذا مقاس الصورة المطبوعة، بدون زيادة المات والبرواز.',
       mat: 'المات هو المساحة المحيطة بالصورة داخل البرواز. يبرز الصورة ويزيد جماليتها.',
-      paper: 'الورقين وزنهم 310 جرام. الجرام هو وزن المتر المربع من الورق، وكل ما زاد صار الورق أسمك وأمتن (ورق الطابعة العادي 80 جرام). نص لمعة (Luster) هو الورق العادي ويجي مع اللوحة: ألوانه غنية ولمعته خفيفة. المطفي (Edition) بدون لمعة، وملمسه هادي.',
+      paper: 'ورق فرنسي فاخر مخصص لطباعة الأعمال الفنية من Canson.',
       glass: 'القزاز الأساسي يجي مع كل لوحة. القزاز المطفي ما يعكس الإضاءة، فما تشوف لمعة الشبابيك واللمبات على الصورة.'
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
@@ -153,8 +153,11 @@
       im.alt = f.label + '، ' + (mat ? 'مات ' + matLabel(S.mat) : 'بدون مات') + ' · ' + viewLabel(S.view);
     }
     im.hidden = !useMock; wall.hidden = !!useMock;
-    var ft = box.querySelector('.ooo-cfg__ftip'), fsel = S.frame ? frameOf(S.frame) : null, ftv = fsel && fsel.tip ? fsel.tip : '';
-    if (ft && ft.textContent !== ftv) ft.textContent = ftv;
+    [].forEach.call(box.querySelectorAll('.ooo-cfg__ftip'), function (ft) {   // phones: the chosen option's details
+      var g = ft.getAttribute('data-g'), list = g === 'paper' ? CFG.papers : CFG.frames;
+      var sel = list.filter(function (x) { return x.id === S[g]; })[0], tv = sel && sel.tip ? sel.tip : '';
+      if (ft.textContent !== tv) ft.textContent = tv;
+    });
     var p = CFG.prices, sz = S.size;
     [].forEach.call(box.querySelectorAll('.ooo-d'), function (d) {
       var g = d.getAttribute('data-g'), id = d.getAttribute('data-id'), n = 0;
@@ -187,7 +190,7 @@
         esc(it.label) + '<span class="ooo-d" data-g="' + name + '" data-id="' + it.id + '"></span></label>';
     });
     // frame details show on hover (desktop) or under the chips once chosen (phones) (Majed, 30 Nov 2026)
-    if (name === 'frame') h += '</div><p class="ooo-cfg__note ooo-cfg__ftip"></p>';
+    if (items.some(function (x) { return x.tip; })) h += '</div><p class="ooo-cfg__note ooo-cfg__ftip" data-g="' + name + '"></p>';
     else h += '</div>';
     return h + '</fieldset>';
   }
