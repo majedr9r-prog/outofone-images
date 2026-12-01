@@ -46,8 +46,8 @@ body.ooo-cfg-phone .product-gallery{display:none!important}
 body.ooo-cfg-gallery .product-gallery{top:84px!important}
 .product-gallery .ooo-cfg__media{margin-bottom:0}
 .product-gallery .ooo-cfg__stage{display:flex;justify-content:center}
-.product-gallery .ooo-cfg__img{width:auto!important;max-width:100%;max-height:calc(100vh - 230px);object-fit:contain}
-.product-gallery .ooo-cfg__wall svg{max-height:calc(100vh - 230px)}
+.product-gallery .ooo-cfg__img{width:auto!important;max-width:100%;max-height:calc(100vh - 200px);object-fit:contain}
+.product-gallery .ooo-cfg__wall svg{max-height:calc(100vh - 200px)}
 .ooo-cfg__opts label{min-height:38px!important}
 .ooo-cfg__g{margin-bottom:10px!important}
 }
