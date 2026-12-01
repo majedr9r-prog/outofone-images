@@ -51,7 +51,7 @@
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
-    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@b7cb4642ae6a13a68d6bbaf3277755514c7a05d5/',
+    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@b31901f7a58c3f4644fd3013492abd86ce690c82/',
     matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', WHITE: 'White' },
     prices: {                                  // added to the artwork's base price (1,050 = 40×60 Luster + thin frame + shipping cost 550 + 500), SAR
       frame: { '40x60': { thin: 0, oak: 100, wide: 186 }, '50x75': { thin: 126, oak: 246, wide: 347 }, '70x105': { thin: 456, oak: 616, wide: 747 } },
@@ -148,7 +148,7 @@
       im.onerror = function () {   // second host if jsDelivr can't be reached
         if (im.src.indexOf('cdn.jsdelivr.net/gh/') > -1) im.src = im.src.replace(/cdn\.jsdelivr\.net\/gh\/([^\/]+)\/([^@]+)@([^\/]+)\//, 'raw.githubusercontent.com/$1/$2/$3/');
       };
-      im.src = CFG.mockBase + 'w' + no + '/' + no + '_' + fid() + '_' + S.mat + '_' + CFG.matNames[S.mat] + '_' + S.view + (S.view === 'ROOM' ? '_' + S.size : '') + '.jpg';   // the room view is drawn per size (Majed, 1 Dec 2026)
+      im.src = CFG.mockBase + 'w' + no + '/' + no + '_' + fid() + '_' + S.mat + '_' + CFG.matNames[S.mat] + '_' + S.view + (S.view === 'ROOM' ? '_' + S.size : '') + '.webp';   // the room view is drawn per size (Majed, 1 Dec 2026)
       im.alt = f.label + '، ' + (mat ? 'مات ' + matLabel(S.mat) : 'بدون مات') + ' · ' + viewLabel(S.view);
     }
     im.hidden = !useMock; wall.hidden = !!useMock;
@@ -224,7 +224,7 @@
       '<div class="ooo-cfg__wall"><div class="ooo-cfg__art"></div></div></div>' +
       (CFG.mockBase ? '<div class="ooo-cfg__views" role="group" aria-label="طريقة العرض">' + VIEW_BTNS.map(function (v) {
         return '<button type="button" data-view="' + v.id + '" aria-pressed="' + (v.id === S.view) + '">' + v.label + '</button>';
-      }).join('') + '</div><p class="ooo-cfg__hint">«اللوحة» و«التفاصيل» بمقاس واحد عشان تشوف البرواز والمات، و«في الغرفة» تشوفها بالمقاس اللي تختاره. ألوان البرواز والمات تقريبية وتختلف حسب الشاشة، والصورة نفسها ثابتة ما تتغيّر.</p>' : '') +
+      }).join('') + '</div><p class="ooo-cfg__hint">«اللوحة» و«التفاصيل» توضّح شكل البرواز والمات، و«في الغرفة» توضّح حجم اللوحة على الجدار بالمقاس اللي تختاره. ألوان البرواز والمات تقريبية وتختلف حسب الشاشة، أما الصورة فهي نفسها اللي بتنطبع.</p>' : '') +
       '</div>' +
       '<div class="ooo-cfg__form">' +
       group('size', 'المقاس', sizes, S.size) +
