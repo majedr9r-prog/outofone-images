@@ -224,7 +224,7 @@
       '<div class="ooo-cfg__wall"><div class="ooo-cfg__art"></div></div></div>' +
       (CFG.mockBase ? '<div class="ooo-cfg__views" role="group" aria-label="طريقة العرض">' + VIEW_BTNS.map(function (v) {
         return '<button type="button" data-view="' + v.id + '" aria-pressed="' + (v.id === S.view) + '">' + v.label + '</button>';
-      }).join('') + '</div><p class="ooo-cfg__hint">«اللوحة» و«التفاصيل» توضّح شكل البرواز والمات، و«في الغرفة» توضّح حجم اللوحة على الجدار بالمقاس اللي تختاره. ألوان البرواز والمات تقريبية وتختلف حسب الشاشة، أما الصورة فهي نفسها اللي بتنطبع.</p>' : '') +
+      }).join('') + '</div><p class="ooo-cfg__hint">ألوان البرواز والمات تقريبية، لأنها معاينة مو صورة حقيقية.</p>' : '') +
       '</div>' +
       '<div class="ooo-cfg__form">' +
       group('size', 'المقاس', sizes, S.size) +
