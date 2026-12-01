@@ -13,19 +13,19 @@
     match: /work\s*no\.?\s*\d{3}/i,
     matCm: 5,
     sizes: [                                   // the photo's size (portrait); swapped for landscape photos
-      { id: '40x50', a: 40, b: 50 },
-      { id: '50x70', a: 50, b: 70 },
-      { id: '70x90', a: 70, b: 90 }
+      { id: '40x60', a: 40, b: 60 },
+      { id: '50x75', a: 50, b: 75 },
+      { id: '70x105', a: 70, b: 105 }
     ],
     // F1–F6 and the Hampton mat codes as in the approved mockup set (DSCF0282-Mockups-126);
     // face widths from its notes, colours sampled from its renders (digital approximations).
     frames: [
-      { id: 'F1', label: 'أسود مطفي رفيع',  group: 'thin', color: '#252422', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
-      { id: 'F2', label: 'أبيض مطفي رفيع',  group: 'thin', color: '#EFE6D9', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
-      { id: 'F6', label: 'عنابي ساتان رفيع', group: 'thin', color: '#571E21', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F1', label: 'أسود رفيع',  group: 'thin', color: '#252422', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F2', label: 'أبيض رفيع',  group: 'thin', color: '#EFE6D9', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F6', label: 'عنابي خشبي رفيع', group: 'thin', color: '#571E21', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
       { id: 'F3', label: 'بلوط طبيعي',      group: 'oak',  color: '#D0A97F', faceCm: 2, grain: true, tip: 'خشب بلوط طبيعي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
-      { id: 'F4', label: 'أسود مطفي عريض',  group: 'wide', color: '#262623', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' },
-      { id: 'F5', label: 'أبيض مطفي عريض',  group: 'wide', color: '#EEE3D3', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' }
+      { id: 'F4', label: 'أسود عريض',  group: 'wide', color: '#262623', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' },
+      { id: 'F5', label: 'أبيض عريض',  group: 'wide', color: '#EEE3D3', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' }
     ],
     mats: [
       { id: 'N',      label: 'بدون' },
@@ -53,20 +53,20 @@
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
     mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@main/',
     matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', HW6500: 'Red' },
-    prices: {                                  // added to the artwork's base price (807), SAR
-      frame: { '40x50': { thin: 0, oak: 92, wide: 172 }, '50x70': { thin: 184, oak: 300, wide: 398 }, '70x90': { thin: 431, oak: 579, wide: 701 } },
-      mat: 107,
-      paper: { '40x50': 71, '50x70': 124, '70x90': 225 },
+    prices: {                                  // added to the artwork's base price (1,050 = 40×60 Luster + thin frame + shipping cost 550 + 500), SAR
+      frame: { '40x60': { thin: 0, oak: 100, wide: 186 }, '50x75': { thin: 126, oak: 246, wide: 347 }, '70x105': { thin: 456, oak: 616, wide: 747 } },
+      mat: 80,
+      paper: { '40x60': 75, '50x75': 116, '70x105': 227 },
       glass: 150
     },
     // Filled after the add-on products are created: { product: id, option: optionId, values: { key: valueId } }
     ADDONS: {   // hidden add-on products in Salla (created 29 Nov 2026)
-      frame: { product: 1865887862, option: 1986806784, values: {   // 40×50 thin (F1/F2/F6) is in the base price: no line
-        '40x50:F3': 1186930010, '40x50:F4': 277101659, '40x50:F5': 1650547364,
-        '50x70:F1': 1011775909, '50x70:F2': 236230822, '50x70:F6': 1542563751, '50x70:F3': 903792288, '50x70:F4': 129754529, '50x70:F5': 1367344290,
-        '70x90:F1': 594355107, '70x90:F2': 2102018732, '70x90:F6': 1326932397, '70x90:F3': 419266734, '70x90:F4': 1792716719, '70x90:F5': 1151848104 } },
+      frame: { product: 1865887862, option: 1986806784, values: {   // 40×60 thin (F1/F2/F6) is in the base price: no line
+        '40x60:F3': 1186930010, '40x60:F4': 277101659, '40x60:F5': 1650547364,
+        '50x75:F1': 1011775909, '50x75:F2': 236230822, '50x75:F6': 1542563751, '50x75:F3': 903792288, '50x75:F4': 129754529, '50x75:F5': 1367344290,
+        '70x105:F1': 594355107, '70x105:F2': 2102018732, '70x105:F6': 1326932397, '70x105:F3': 419266734, '70x105:F4': 1792716719, '70x105:F5': 1151848104 } },
       mat: { product: 587206932, option: 283417305, values: { HW6401: 2121365787, HW6501: 1946273382, HW6302: 332072032, HW6102: 1838162785, HW6100: 1528856684, HW6500: 890089325 } },
-      paper: { product: 136241476, option: 1487872864, values: { '40x50': 1294680577, '50x70': 519069954, '70x90': 1759412227 } },
+      paper: { product: 136241476, option: 1487872864, values: { '40x60': 1294680577, '50x75': 519069954, '70x105': 1759412227 } },
       glass: { product: 1441101747 }
     }
   };
@@ -101,7 +101,7 @@
     var im = q('.product-single img, .swiper-slide img, main img'); return im ? (im.currentSrc || im.src) : null;
   }
 
-  var S = { size: '40x50', frame: null, mat: 'N', paper: null, glass: 'std', view: 'STUDIO' };   // frame and paper must be chosen (Majed, 29 Nov 2026)
+  var S = { size: '40x60', frame: null, mat: 'N', paper: null, glass: 'std', view: 'STUDIO' };   // frame and paper must be chosen (Majed, 29 Nov 2026)
   function fid() { return S.frame || 'F1'; }   // what the pictures show before a frame is picked
 
   function frameOf(id) { for (var i = 0; i < CFG.frames.length; i++) if (CFG.frames[i].id === id) return CFG.frames[i]; }
