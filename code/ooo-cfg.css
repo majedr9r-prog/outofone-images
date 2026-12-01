@@ -32,3 +32,12 @@ body.ooo-cfg-gallery .product-gallery salla-slider{display:none!important}
 .ooo-d:empty{display:none}
 .ooo-cfg [hidden]{display:none!important}
 .ooo-cfg__media [hidden]{display:none!important}
+/* phones: the preview sits above the options and sticks to the top while they scroll (Majed, 1 Dec 2026) */
+body.ooo-cfg-phone .product-gallery{display:none!important}
+@media(max-width:767px){
+.ooo-cfg>.ooo-cfg__media{position:sticky;top:var(--ooo-top,0px);z-index:6;background:#F3E7D5;margin:0 0 12px;padding:8px 0 6px;border-bottom:1px solid rgba(42,15,30,.12)}
+.ooo-cfg>.ooo-cfg__media .ooo-cfg__img{max-height:40vh;width:auto;max-width:100%;margin:0 auto}
+.ooo-cfg>.ooo-cfg__media .ooo-cfg__wall svg{max-height:40vh}
+.ooo-cfg>.ooo-cfg__media .ooo-cfg__views{margin:8px 0 0;justify-content:center}
+.ooo-cfg>.ooo-cfg__media .ooo-cfg__hint{display:none}
+}
