@@ -51,7 +51,7 @@
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
-    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@a1c37c1da40d4a17046f3ee22dd53d514674cd23/',
+    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@e56628a4b7c4e8fa885772ba89b6836a5a33e780/',
     matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', WHITE: 'White' },
     prices: {                                  // added to the artwork's base price (1,050 = 40×60 Luster + thin frame + shipping cost 550 + 500), SAR
       frame: { '40x60': { thin: 0, oak: 100, wide: 186 }, '50x75': { thin: 126, oak: 246, wide: 347 }, '70x105': { thin: 456, oak: 616, wide: 747 } },
@@ -267,7 +267,7 @@
       note.className = 'ooo-cfg__base';
       note.setAttribute('style', 'margin:0 0 16px;font-size:13px;line-height:1.7;color:rgba(42,15,30,.65);white-space:normal');
       var s0 = CFG.sizes[0], s0t = land ? s0.b + '×' + s0.a : s0.a + '×' + s0.b;   // dir=rtl span: width on the right, read first
-      note.innerHTML = 'السعر الأولي يشمل: الصورة بالورق العادي (نص لمعة) مقاس <span dir="rtl" style="unicode-bidi:isolate;white-space:nowrap">' + s0t +
+      note.innerHTML = 'السعر الأولي يشمل: الصورة بالورق العادي (نص لمعة) مقاس <span style="white-space:nowrap">' + ltr(s0t) +
         '</span> سم، مع برواز رفيع والقزاز الأساسي. أي اختيار ثاني يضاف فرقه على السعر.';
       row.parentNode.insertBefore(note, row.nextSibling);
     }
