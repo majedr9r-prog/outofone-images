@@ -29,12 +29,12 @@
     ],
     mats: [
       { id: 'N',      label: 'بدون' },
-      { id: 'HW6401', label: 'رملي فاتح',   color: '#EFDBBA' },
-      { id: 'HW6501', label: 'عنابي',       color: '#6F2E3C' },
-      { id: 'HW6302', label: 'أخضر كريكت', color: '#3D4F43' },
-      { id: 'HW6102', label: 'رمادي داكن',  color: '#525554' },
-      { id: 'HW6100', label: 'أسود',        color: '#1C2220' },
-      { id: 'HW6500', label: 'أحمر',        color: '#B91B34' }
+      { id: 'HW6401', label: 'رملي فاتح',   color: '#D0C9AD' },
+      { id: 'HW6501', label: 'عنابي',       color: '#622628' },
+      { id: 'HW6302', label: 'أخضر كريكت', color: '#4D5651' },
+      { id: 'HW6102', label: 'رمادي داكن',  color: '#79727A' },
+      { id: 'HW6100', label: 'أسود',        color: '#302126' },
+      { id: 'WHITE',  label: 'أبيض',        color: '#F2F2F2' }
     ],
     papers: [
       { id: 'luster', label: 'Luster', tip: 'ورق نص لمعة، 310 جرام.' },
@@ -51,8 +51,8 @@
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
-    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@c9b6a472186e2650413c166b2f57f506536100ba/',
-    matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', HW6500: 'Red' },
+    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@b7cb4642ae6a13a68d6bbaf3277755514c7a05d5/',
+    matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', WHITE: 'White' },
     prices: {                                  // added to the artwork's base price (1,050 = 40×60 Luster + thin frame + shipping cost 550 + 500), SAR
       frame: { '40x60': { thin: 0, oak: 100, wide: 186 }, '50x75': { thin: 126, oak: 246, wide: 347 }, '70x105': { thin: 456, oak: 616, wide: 747 } },
       mat: 80,
@@ -65,7 +65,7 @@
         '40x60:F3': 1186930010, '40x60:F4': 277101659, '40x60:F5': 1650547364,
         '50x75:F1': 1011775909, '50x75:F2': 236230822, '50x75:F6': 1542563751, '50x75:F3': 903792288, '50x75:F4': 129754529, '50x75:F5': 1367344290,
         '70x105:F1': 594355107, '70x105:F2': 2102018732, '70x105:F6': 1326932397, '70x105:F3': 419266734, '70x105:F4': 1792716719, '70x105:F5': 1151848104 } },
-      mat: { product: 587206932, option: 283417305, values: { HW6401: 2121365787, HW6501: 1946273382, HW6302: 332072032, HW6102: 1838162785, HW6100: 1528856684, HW6500: 890089325 } },
+      mat: { product: 587206932, option: 283417305, values: { HW6401: 2121365787, HW6501: 1946273382, HW6302: 332072032, HW6102: 1838162785, HW6100: 1528856684, WHITE: 890089325 } },
       paper: { product: 136241476, option: 1487872864, values: { '40x60': 1294680577, '50x75': 519069954, '70x105': 1759412227 } },
       glass: { product: 1441101747 }
     }
