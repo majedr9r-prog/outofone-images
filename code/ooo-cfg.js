@@ -51,7 +51,7 @@
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
-    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@e56628a4b7c4e8fa885772ba89b6836a5a33e780/',
+    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@6c0b2c1f39f2607480cf373696c640ca8b052523/',
     matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', WHITE: 'White' },
     prices: {                                  // added to the artwork's base price (1,050 = 40×60 Luster + thin frame + shipping cost 550 + 500), SAR
       frame: { '40x60': { thin: 0, oak: 100, wide: 186 }, '50x75': { thin: 126, oak: 246, wide: 347 }, '70x105': { thin: 456, oak: 616, wide: 747 } },
