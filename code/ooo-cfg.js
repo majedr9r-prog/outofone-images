@@ -22,7 +22,7 @@
     frames: [
       { id: 'F1', label: 'أسود رفيع',  group: 'thin', color: '#252422', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
       { id: 'F2', label: 'أبيض رفيع',  group: 'thin', color: '#EFE6D9', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
-      { id: 'F6', label: 'عنابي خشبي رفيع', group: 'thin', color: '#571E21', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F6', label: 'خشبي غامق رفيع', group: 'thin', color: '#571E21', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
       { id: 'F3', label: 'بلوط طبيعي',      group: 'oak',  color: '#D0A97F', faceCm: 2, grain: true, tip: 'خشب بلوط طبيعي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
       { id: 'F4', label: 'أسود عريض',  group: 'wide', color: '#262623', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' },
       { id: 'F5', label: 'أبيض عريض',  group: 'wide', color: '#EEE3D3', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' }
