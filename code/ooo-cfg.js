@@ -21,11 +21,11 @@
     // face widths from its notes, colours sampled from its renders (digital approximations).
     frames: [
       { id: 'F1', label: 'أسود رفيع',  group: 'thin', color: '#232424', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
-      { id: 'F2', label: 'أبيض رفيع',  group: 'thin', color: '#E2E5E7', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
+      { id: 'F2', label: 'أبيض رفيع',  group: 'thin', color: '#EBEBEA', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
       { id: 'F6', label: 'خشبي غامق رفيع', group: 'thin', color: '#521E23', faceCm: 2, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
       { id: 'F3', label: 'بلوط طبيعي',      group: 'oak',  color: '#C4A987', faceCm: 2, grain: true, tip: 'خشب بلوط طبيعي من Albor، مصنوع في توسكانا. عرض البرواز 2 سم.' },
       { id: 'F4', label: 'أسود عريض',  group: 'wide', color: '#242625', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' },
-      { id: 'F5', label: 'أبيض عريض',  group: 'wide', color: '#E1E2E1', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' }
+      { id: 'F5', label: 'أبيض عريض',  group: 'wide', color: '#EBEBEA', faceCm: 4.3, tip: 'خشب إيطالي من Albor، مصنوع في توسكانا. عرض البرواز 4.3 سم.' }
     ],
     mats: [
       { id: 'N',      label: 'بدون' },
@@ -51,7 +51,7 @@
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
-    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@6df039e07effb67aa8fbf243c07f2f6a1eacc82b/',
+    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@3fff204475c849a781a790398f1b726a53ac714e/',
     matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', WHITE: 'White' },
     prices: {                                  // added to the artwork's base price (1,050 = 40×60 Luster + thin frame + shipping cost 550 + 500), SAR
       frame: { '40x60': { thin: 0, oak: 100, wide: 186 }, '50x75': { thin: 126, oak: 246, wide: 347 }, '70x105': { thin: 456, oak: 616, wide: 747 } },
