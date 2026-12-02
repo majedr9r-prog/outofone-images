@@ -1,14 +1,14 @@
-/* ooo-headnav: رابطين في الهيدر «معرض الأعمال» و«كيف تقتني» يودون لأقسامهم في الرئيسية، من أي صفحة. */
+/* ooo-headnav: رابطين في الهيدر «معرض الأعمال» و«اقتُني» يودون لأقسامهم في الرئيسية، من أي صفحة. */
 (function(){
   var st=document.createElement('style');
   st.textContent='.site-header__mainmenu{display:none!important}'+
     '.ooo-headnav{display:flex;align-items:center;justify-content:center;gap:36px}'+
     '.ooo-headnav a{color:#2A0F1E;font-size:15px;line-height:1;white-space:nowrap;padding:8px 0;border-bottom:1px solid transparent}'+
     '.ooo-headnav a:hover{border-bottom-color:#3B172A}'+
-    '#works,#how{scroll-margin-top:90px}'+
+    '#works,#how,#sold{scroll-margin-top:90px}'+
     '@media(max-width:1024px){.ooo-headnav{grid-column:1/-1;order:9;gap:22px;padding:0 0 10px}.ooo-headnav a{font-size:14px;padding:4px 0}}';
   document.head.appendChild(st);
-  var LINKS=[['معرض الأعمال','works'],['كيف تقتني','how']];
+  var LINKS=[['معرض الأعمال','works'],['اقتُني','sold']];
   function isHome(){ return location.pathname==='/'||location.pathname===''; }
   function go(id){ var el=document.getElementById(id); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); return true; } return false; }
   function addNav(){
@@ -34,7 +34,7 @@
   }
   var n=0,t=setInterval(function(){
     var a=addNav(), b=isHome()?addIds():true;
-    if(a&&b){ clearInterval(t); var hsh=(location.hash||'').slice(1); if(isHome()&&(hsh==='works'||hsh==='how')) setTimeout(function(){ go(hsh); },300); }
+    if(a&&b){ clearInterval(t); var hsh=(location.hash||'').slice(1); if(isHome()&&/^(works|how|sold)$/.test(hsh)){ var k=0,tt=setInterval(function(){ if(go(hsh)||++k>40) clearInterval(tt); },150); } }
     else if(++n>80) clearInterval(t);
   },100);
 })();
