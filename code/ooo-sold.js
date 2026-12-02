@@ -8,6 +8,7 @@
   var st=document.createElement('style');
   st.textContent='#ooo-home figure.ooo-live:not(.ooo-checked) img{visibility:hidden}'+
     '.site-header__scope,.site-header__topnav-action{display:none!important}'+
+    '.s-verified-review-container{display:none!important}'+
     '.ooo-acq{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:28px;margin-top:28px}'+
     '.ooo-acq figure{margin:0}.ooo-acq__frame{border:6px solid #2A0F1E;padding:22px;background:#F3E7D5}'+
     '.ooo-acq__mat{aspect-ratio:4/5;border:1px dashed rgba(42,15,30,.35);display:flex;align-items:center;justify-content:center;color:#3B172A;font-weight:700;font-size:18px}'+
