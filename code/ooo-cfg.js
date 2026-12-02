@@ -101,7 +101,7 @@
     var im = q('.product-single img, .swiper-slide img, main img'); return im ? (im.currentSrc || im.src) : null;
   }
 
-  var S = { size: '40x60', frame: null, mat: 'N', paper: null, glass: 'std', view: 'STUDIO' };   // frame and paper must be chosen (Majed, 29 Nov 2026)
+  var S = { size: '40x60', frame: 'F1', mat: 'N', paper: 'luster', glass: 'std', view: 'STUDIO' };   // thin black frame and Luster paper chosen by default (Majed, 2 Dec 2026; before: both had to be chosen)
   function fid() { return S.frame || 'F1'; }   // what the pictures show before a frame is picked
 
   function frameOf(id) { for (var i = 0; i < CFG.frames.length; i++) if (CFG.frames[i].id === id) return CFG.frames[i]; }
