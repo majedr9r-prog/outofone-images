@@ -1,9 +1,9 @@
-/* ooo-wall2 (2 Dec 2026): each work as a framed print: thin black frame + white mat, no moving light, no shadow, calm entrance */
+/* ooo-wall2 (2 Dec 2026): each work as a framed print: thin black frame right on the photo (no mat), no moving light, no shadow, calm entrance */
 .ooo-void::after{display:none!important;animation:none!important}
 .ooo-frames .ooo-frame{background:none!important;padding:0!important}
 .ooo-frames .ooo-mat{background:none!important;padding:5%!important;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;container-type:inline-size}
-.ooo-live .ooo-void--art{flex:0 0 auto;width:auto;height:auto;max-width:100%;max-height:100%;background:#FBF7F0;border:clamp(4px,.5vw,7px) solid #1A1A1A!important;padding:clamp(10px,1.7vw,24px)!important;overflow:hidden}
-.ooo-live .ooo-void--art img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(90cqw - 2*clamp(4px,.5vw,7px) - 2*clamp(10px,1.7vw,24px))!important;box-shadow:none!important}
+.ooo-live .ooo-void--art{flex:0 0 auto;width:auto;height:auto;max-width:100%;max-height:100%;background:none;border:clamp(4px,.5vw,7px) solid #1A1A1A!important;padding:0!important;overflow:hidden;line-height:0}
+.ooo-live .ooo-void--art img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(90cqw - 2*clamp(4px,.5vw,7px))!important;box-shadow:none!important}
 .ooo-frames figure:not(.ooo-live) .ooo-void{flex:0 0 auto;width:66%;aspect-ratio:4/5;border:2px dashed rgba(26,26,26,.35)!important;background:none}
 body.ooo-anim .ooo-frames figure{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
 body.ooo-anim .ooo-frames.ooo-in figure{opacity:1;transform:none}
