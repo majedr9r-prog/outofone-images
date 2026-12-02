@@ -4,7 +4,7 @@
     var b = document.body; if (!b) return;
     if (!b.classList.contains('product-single')) { clearInterval(t); return; }
     var im = document.querySelector('.ooo-cfg__img');
-    var ok = b.classList.contains('ooo-cfg-on') && im && (im.hidden || (im.complete && im.naturalWidth > 0));
+    var ok = b.classList.contains('ooo-cfg-on') && im && !im.hidden && im.src.indexOf('outofone-images') > -1 && im.complete && im.naturalWidth > 0;
     if (ok || ++n > 50) { clearInterval(t); b.classList.add('ooo-ready'); }
   }, 50);
 })();
