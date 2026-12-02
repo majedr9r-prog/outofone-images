@@ -2,7 +2,7 @@
 (function(){
   var n = 0, t = setInterval(function(){
     var b = document.body; if (!b) return;
-    var isP = b.classList.contains('product-single') || document.querySelector('#main-content [id^="product-"]');
+    var isP = b.classList.contains('product-single') || document.querySelector('#main-content [id^="product-"]:not([id^="product-card"])');
     if (!isP) { if (document.readyState !== 'loading') clearInterval(t); return; }
     var im = document.querySelector('.ooo-cfg__img');
     var ok = b.classList.contains('ooo-cfg-on') && im && !im.hidden && im.src.indexOf('outofone-images') > -1 && im.complete && im.naturalWidth > 0;
