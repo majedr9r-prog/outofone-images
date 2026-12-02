@@ -3,8 +3,8 @@
    of them was chosen, switches to light sand through the radio's own change event, so the
    configurator's state, preview, price and cart lines follow. */
 (function () {
-  var ONLY = { '70x105': ['N', 'HW6401'] };            // allowed values; the 2nd is the fallback colour
-  var NOTE = 'هذا المقاس يتوفر بمات رملي فاتح بس.';
+  var ONLY = { '70x105': ['N', 'WHITE'] };            // allowed values; the 2nd is the fallback colour
+  var NOTE = 'هذا المقاس يتوفر بدون مات أو بمات أبيض بس.';
   function apply() {
     var box = document.querySelector('.ooo-cfg'); if (!box) return;
     var sz = box.querySelector('input[name="ooo-size"]:checked'); if (!sz) return;
