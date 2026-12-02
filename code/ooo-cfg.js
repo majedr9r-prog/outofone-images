@@ -32,8 +32,8 @@
       { id: 'HW6401', label: 'رملي فاتح',   color: '#D0C9AD' },
       { id: 'HW6501', label: 'عنابي',       color: '#622628' },
       { id: 'HW6302', label: 'أخضر كريكت', color: '#4D5651' },
-      { id: 'HW6102', label: 'رمادي داكن',  color: '#79727A' },
-      { id: 'HW6100', label: 'أسود',        color: '#302126' },
+      { id: 'HW6102', label: 'رمادي داكن',  color: '#707070' },
+      { id: 'HW6100', label: 'أسود',        color: '#252525' },
       { id: 'WHITE',  label: 'أبيض',        color: '#F2F2F2' }
     ],
     papers: [
@@ -51,7 +51,7 @@
     },
     // photographic mockups (STUDIO / DETAIL / ROOM per frame + mat). Empty = only the drawn «بالمقاس» view.
     // Files: <mockBase>w<NNN>/<NNN>_<frame>_<mat>_<MatName>_<VIEW>.jpg
-    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@9fe6978f642abbaa084f36d268d5770ddff24b61/',
+    mockBase: window.OOO_MOCK_BASE || 'https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@3503c6c352cbb3694b2d067bfa34ffb4c7228de4/',
     matNames: { N: 'No-Mat', HW6401: 'Light-Sand', HW6501: 'Wine', HW6302: 'Cricket-Green', HW6102: 'Deep-Grey', HW6100: 'Jet-Black', WHITE: 'White' },
     prices: {                                  // added to the artwork's base price (1,050 = 40×60 Luster + thin frame + shipping cost 550 + 500), SAR
       frame: { '40x60': { thin: 0, oak: 100, wide: 186 }, '50x75': { thin: 126, oak: 246, wide: 347 }, '70x105': { thin: 456, oak: 616, wide: 747 } },
