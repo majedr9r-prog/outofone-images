@@ -1,5 +1,7 @@
-/* ooo-ready (2 Dec 2026): Majed: «تجي صورة كبيرة بعدين تصير ببرواز». The theme builds the product page in steps (grey skeleton, then its plain photo) before the configurator's framed preview replaces it. The product area now stays hidden until the preview's first picture has loaded (body.ooo-ready, set by the ooo-ready JS), then fades in once. Safety: it shows anyway after 3 s. */
-body.product-single:not(.ooo-ready) .product-gallery,body.product-single:not(.ooo-ready) .main-content{opacity:0;animation:ooo-show2 .25s 3s forwards}
+/* ooo-ready (2 Dec 2026, v2 23:05): Majed (iPhone, Instagram browser, 4G): grey skeleton → plain big photo → framed preview. The theme builds the product page in steps, and on a slow phone the configurator's framed preview comes in late. So on product pages the whole page body (#main-content: skeleton, theme photo and all) stays hidden until the preview's first picture has loaded (body.ooo-ready, set by the ooo-ready JS); meanwhile a thin burgundy bar runs along the top. Safety: it shows anyway after 10 s. */
+body.product-single:not(.ooo-ready) #main-content,body:has(#main-content [id^="product-"]):not(.ooo-ready) #main-content{opacity:0;animation:ooo-show2 .25s 10s forwards}
 @keyframes ooo-show2{to{opacity:1}}
-body.product-single.ooo-ready .product-gallery,body.product-single.ooo-ready .main-content{animation:ooo-fadein .25s ease}
+body.product-single:not(.ooo-ready)::after,body:has(#main-content [id^="product-"]):not(.ooo-ready)::after{content:"";position:fixed;top:0;right:0;height:3px;width:0;background:#3B172A;z-index:99999;animation:ooo-bar 6s cubic-bezier(.1,.7,.2,1) forwards}
+@keyframes ooo-bar{to{width:85%}}
+body.product-single.ooo-ready #main-content{animation:ooo-fadein .25s ease}
 @keyframes ooo-fadein{from{opacity:0}to{opacity:1}}
