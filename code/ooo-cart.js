@@ -59,6 +59,7 @@
     if (!hasArt && addons.length && window.salla && salla.cart && !busy) {
       busy = true;
       var ids = addons.map(function (s) { var i = s.querySelector('input[name="id"]') || (s.previousElementSibling && s.previousElementSibling.querySelector && s.previousElementSibling.querySelector('input[name="id"]')); return i && i.value; }).filter(Boolean);
+      addons.forEach(function (s) { s.style.display = 'none'; }); var mc = document.getElementById('main-content'); if (mc) { mc.style.opacity = '.4'; mc.style.pointerEvents = 'none'; }   // nothing to click while the add-ons are removed (3 Dec 2026)
       var chain = Promise.resolve();
       ids.forEach(function (id) { chain = chain.then(function () { return salla.cart.deleteItem(id); }).catch(function () {}); });
       chain.then(function () { location.reload(); });
