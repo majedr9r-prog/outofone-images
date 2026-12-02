@@ -14,11 +14,11 @@
     try { p = decodeURIComponent(p); } catch (e) {}
     return p.replace(/\/+$/, '') || '/';
   }
-  var start = key(location.pathname);
+  var start = key(location.pathname), startPath = location.pathname;
   function isHome(p) { return /^\/(ar|en)?\/*$/.test(p); }
   function check() {
     var p = location.pathname;
-    if (key(p) === start || isHome(p)) return;
+    if (key(p) === start || (isHome(p) && isHome(startPath))) return;
     location.reload();
   }
   function later() { setTimeout(check, 0); }
