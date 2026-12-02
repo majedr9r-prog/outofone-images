@@ -2,7 +2,8 @@
    مع كل عمل جديد ينزل: أضفه في WORKS_LIST تحت (رقمه، رقم المنتج في سلة، اسمه). */
 (function(){
   var WORKS_LIST=[
-    {no:'001', id:201813095, title:'بين النخيل، مملكة'}
+    {no:'001', id:201813095, title:'بين النخيل، مملكة'},
+    {no:'002', id:1127003578, title:'El Carreró'}
   ];
   var SOLD_PAGE='/acquired/page-1999295694';
   var st=document.createElement('style');
