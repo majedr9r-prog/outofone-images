@@ -3,5 +3,5 @@
 (function () {
   if (!/^\/products\/?$/.test(location.pathname)) return;  /* category pages: see ooo-catwall (own page, same gallery) */
   document.documentElement.style.visibility = 'hidden';
-  location.replace('/#works');
+  location.replace('/'+encodeURIComponent('لوحات-فوتوغرافية')+'/c33270643');
 })();

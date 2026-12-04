@@ -10,6 +10,7 @@
     '@media(max-width:1024px){.ooo-headnav{grid-column:1/-1;order:9;gap:22px;padding:0 0 10px}.ooo-headnav a{font-size:14px;padding:4px 0}}';
   document.head.appendChild(st);
   var LINKS=[['معرض الأعمال','works']];
+  var WORKS_PAGE='/'+encodeURIComponent('لوحات-فوتوغرافية')+'/c33270643';
   var SOLD_PAGE='/acquired/page-1999295694';
   function isHome(){ return location.pathname==='/'||location.pathname===''; }
   function go(id){ var el=document.getElementById(id); if(el){ el.scrollIntoView({behavior:'smooth',block:'start'}); return true; } return false; }
@@ -18,8 +19,7 @@
     if(document.querySelector('.ooo-headnav')) return true;
     var nav=document.createElement('nav'); nav.className='ooo-headnav'; nav.setAttribute('aria-label','أقسام الصفحة الرئيسية');
     LINKS.forEach(function(l){
-      var a=document.createElement('a'); a.href='/#'+l[1]; a.textContent=l[0];
-      a.setAttribute('data-ooo-sec',l[1]);
+      var a=document.createElement('a'); a.href=WORKS_PAGE; a.textContent=l[0];  /* 4 Dec: opens its own page (the category gallery), not the home section */
       nav.appendChild(a);
     });
     var s=document.createElement('a'); s.href=SOLD_PAGE; s.textContent='اقتُني'; s.setAttribute('data-ooo-page','1'); nav.appendChild(s);
