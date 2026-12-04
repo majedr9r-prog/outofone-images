@@ -79,18 +79,26 @@ const Footer: React.FC<{ dark?: boolean; o?: number }> = ({ dark, o = 1 }) => (
   </div>
 );
 
-// ───────── 0 · open: a real work, then the question ─────────
+// ───────── 0 · open: the photo itself, then it grows its mat and its frame (the work), then the question ─────────
 const S0: React.FC<{ t: number }> = ({ t }) => {
-  const m = ip(t, [0, 0.9], [14, 0], IO), z = ip(t, [0, 3.2], [1.05, 1], Easing.linear);
-  const W = 520, Hh = W * 4 / 3;
+  const W = 500, H = W * 1.5;                                   // 003 is 2:3, shown whole
+  const m = ip(t, [0, 0.8], [12, 0], IO);                       // the photo opens from the centre
+  const mat = ip(t, [0.9, 1.6], [0, 40], IO), fr = ip(t, [1.3, 2.0], [0, 16], IO);
+  const z = ip(t, [0, 4.0], [1.04, 1], Easing.linear);
+  const cy = 800;
   return (
     <AbsoluteFill style={{ background: IV }}>
-      <Logo w={260} y={250} o={ip(t, [0.4, 1.1], [0, 1])} />
-      <div style={{ position: "absolute", left: 540 - W / 2, top: 400, width: W, height: Hh, overflow: "hidden", clipPath: `inset(${m}% ${m}% ${m}% ${m}%)` }}>
-        <Img src={img("t/w003_studio_sand.jpg")} style={{ width: W, height: Hh, scale: String(z) }} />
+      <Logo w={240} y={228} o={ip(t, [0.3, 1.0], [0, 1])} />
+      <div style={{ position: "absolute", left: 540 - W / 2 - mat - fr, top: cy - H / 2 - mat - fr, width: W + 2 * (mat + fr), height: H + 2 * (mat + fr),
+        background: "#1E1B19", padding: fr, scale: String(z), clipPath: `inset(${m}% ${m}% ${m}% ${m}%)` }}>
+        <div style={{ width: "100%", height: "100%", background: "#F7F1E6", padding: mat }}>
+          <div style={{ width: W, height: H, overflow: "hidden" }}>
+            <Img src={img("t/w003_photo.jpg")} style={{ width: W, height: H, display: "block" }} />
+          </div>
+        </div>
       </div>
-      <Line t={t} t0={1.6} text="ليش تقدر تثق فينا؟" y={1170} size={92} color={BG} serif />
-      <Line t={t} t0={2.3} text="صور من تصويرنا، تنطبع مرة وحدة بس." y={1330} size={36} color={MUTE_K} />
+      <Line t={t} t0={2.0} text="ليش تقدر تثق فينا؟" y={1290} size={86} color={BG} serif />
+      <Line t={t} t0={2.5} text="صور من تصويرنا، تنطبع مرة وحدة بس." y={1430} size={34} color={MUTE_K} />
     </AbsoluteFill>
   );
 };
