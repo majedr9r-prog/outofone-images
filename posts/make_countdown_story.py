@@ -13,6 +13,7 @@ def br(x, y, sx, sy):   # one corner bracket: 50px arms, 5px thick
 html = f"""<html><head><meta charset=utf-8><style>
 @font-face{{font-family:TSD;src:url(fonts/thmanyahserifdisplay-Regular.woff2)}}
 @font-face{{font-family:TSS;src:url(fonts/thmanyahsans-Regular.otf)}}
+@font-face{{font-family:TSSM;src:url(fonts/thmanyahsans-Medium.woff2)}}
 *{{margin:0;padding:0;box-sizing:border-box}}
 body{{background:{BG};color:{IV};position:relative;overflow:hidden;width:{W}px;height:{H}px;font-family:TSS}}
 .a{{position:absolute}}.rtl{{direction:rtl;text-align:right;white-space:nowrap}}
@@ -24,6 +25,7 @@ body{{background:{BG};color:{IV};position:relative;overflow:hidden;width:{W}px;h
 {br(150, 930, 1, 1)}{br(930, 930, -1, 1)}{br(150, 1350, 1, -1)}{br(930, 1350, -1, -1)}
 <div id=b class=a style='left:0;right:0;top:BTpx;text-align:center;direction:rtl;font-size:BSpx;color:{MU}'>اضغط على العدّاد، ويوصلك تنبيه أول ما ينزل.</div>
 <div class=a style='left:72px;right:73px;top:1600px;height:2px;background:{IV}'></div>
+<div class='a rtl' style='right:73px;top:1612px;font-size:26px;color:#2A0F1E;background:#B6D2E7;border-radius:40px;padding:8px 26px 10px;font-family:TSSM'>للطلب، الرابط بالبايو</div>
 <div id=hd class=a style='left:72px;top:HDTpx;font-size:HDSpx;color:{MU};direction:ltr'>@outofone.sa</div>
 </body></html>"""
 P = dict(LOGOX=57, LOGOY=233, LOGOW=241, HR=73, HT=405, HS=132, HLH=1.07, ST=781, SS=34, BT=1404, BS=30, HDT=1622, HDS=24)
@@ -32,7 +34,7 @@ async def main():
     OUT.mkdir(exist_ok=True)
     f = R / '_countdown.html'; f.write_text(html, encoding='utf-8')
     async with async_playwright() as p:
-        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=2)
+        b = await p.chromium.launch(); pg = await b.new_page(viewport={'width': W, 'height': H}, device_scale_factor=4)
         await pg.goto(f.as_uri()); await pg.evaluate('document.fonts.ready'); await pg.wait_for_timeout(400)
         await pg.screenshot(path=str(OUT / 'countdown_story_9x16_2160x3840.png')); await b.close()
 asyncio.run(main())
