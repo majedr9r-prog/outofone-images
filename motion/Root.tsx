@@ -9,7 +9,7 @@ import { FPS, DURATION_S } from "./timeline";
 // so the same picture serves both the voice-over and the no-voice-over masters.
 export const RemotionRoot = () => (
   <>
-  <Composition id="OneFilm" component={OneFilm} durationInFrames={Math.round(ONE_S * 30)} fps={30} width={1080} height={1920} />
+  <Composition id="OneFilm" component={OneFilm} durationInFrames={Math.round(ONE_S * 60)} fps={60} width={1080} height={1920} />
   <Composition id="LogoSting" component={LogoSting} durationInFrames={Math.round(STING_S * 30)} fps={30} width={1080} height={1920} />
   <Composition id="TrustFilm" component={TrustFilm} durationInFrames={Math.round(TS.end * 30)} fps={30} width={1080} height={1920} />
   <Composition

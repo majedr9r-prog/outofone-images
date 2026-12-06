@@ -121,12 +121,12 @@ export const OneFilm: React.FC = () => {
           {showStudio && (() => {
             // one moving edge in screen space: left of it the black frame + sand mat, right of it the oak
             const po = studioRect(0, 2), so = P3.w / po.w, oakL = P3.x - po.x * so, oakW = 1200 * so;
-            const front = t < 12.2 ? 1080 : oakL + wipe * oakW;
+            const front = t < 12.2 ? 2400 : oakL + wipe * oakW;   // a soft 120 px edge, not a hard cut
             return (
               <>
-                {t < 12.9 && <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 ${1080 - front}px 0 0)` }}>
+                {t < 12.95 && <div style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to right, #000 ${front - 60}px, transparent ${front + 60}px)` }}>
                   <Studio file="001_F1_HW6401_Light-Sand_STUDIO.jpg" mat={5} face={2} r={P3} grow={grow1} /></div>}
-                {t >= 12.2 && <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${front}px)` }}>
+                {t >= 12.2 && <div style={{ position: "absolute", inset: 0, WebkitMaskImage: `linear-gradient(to right, transparent ${front - 60}px, #000 ${front + 60}px)` }}>
                   <Studio file="001_F3_N_No-Mat_STUDIO.jpg" mat={0} face={2} r={P3} /></div>}
               </>
             );
@@ -139,9 +139,16 @@ export const OneFilm: React.FC = () => {
       {/* S2 details around the print + stamp */}
       {t > 3 && t < 9.4 && (
         <div style={{ opacity: s2out }}>
-          <Line t={t} at={4.1} y={1150} size={48} color={BG} align="right">بين النخيل، مملكة</Line>
-          <Line t={t} at={4.5} y={1214} size={30} color={MUTE} serif={false} align="right">
-            الرياض، السعودية · تصوير <Iso>@filmbymjd</Iso></Line>
+          {(() => {   // wall label: hairline card, lines arrive one after another
+            const k = ip(t, [4.0, 4.7], [0, 1]), l = (a: number) => ({ opacity: ip(t, [a, a + 0.5], [0, 1]), transform: `translateY(${(1 - ip(t, [a, a + 0.5], [0, 1])) * 10}px)` });
+            return <div style={{ position: "absolute", right: 180, top: 1128, width: 540, padding: "20px 26px 18px", whiteSpace: "nowrap", background: PAPER, border: `1.5px solid ${HAIR}`,
+              direction: "rtl", opacity: k, transform: `translateY(${(1 - k) * 16}px)` }}>
+              <div style={{ fontFamily: "TSD", fontSize: 44, color: BG, lineHeight: 1.1, ...l(4.25) }}>بين النخيل، مملكة</div>
+              <div style={{ height: 0, borderTop: `1.5px solid ${HAIR}`, margin: "14px 0 12px", width: `${ip(t, [4.4, 5.0], [0, 100], IO)}%` }} />
+              <div style={{ fontFamily: "TSS", fontWeight: 500, fontSize: 26, color: MUTE, ...l(4.6) }}>الرياض، السعودية · تصوير <Iso>@filmbymjd</Iso></div>
+              <div style={{ fontFamily: "TSS", fontWeight: 500, fontSize: 23, color: MUTE, direction: "ltr", textAlign: "right", marginTop: 6, ...l(4.9) }}>available · out of one</div>
+            </div>;
+          })()}
           {t >= 5.85 && (
             <Img src={f("stamp.svg")} style={{ position: "absolute", left: 182, top: 1132, width: 150, height: 150,
               opacity: stampK, transform: `rotate(-4deg) scale(${settle})` }} />
@@ -153,11 +160,17 @@ export const OneFilm: React.FC = () => {
       {/* S3 option labels + words */}
       {t > 10 && t < 15.4 && (
         <div style={{ opacity: 1 - ip(t, [14.9, 15.3], [0, 1], IO) }}>
-          <div style={{ position: "absolute", top: 1170, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: "TSS", fontWeight: 500, fontSize: 30, color: MUTE }}>
-            <span style={{ opacity: ip(t, [10.3, 10.8], [0, 1]) * (1 - ip(t, [12.2, 12.5], [0, 1], IO)) }}>أسود رفيع · مات رملي فاتح</span>
-          </div>
-          <div style={{ position: "absolute", top: 1170, left: 0, right: 0, textAlign: "center", direction: "rtl", fontFamily: "TSS", fontWeight: 500, fontSize: 30, color: MUTE,
-            opacity: ip(t, [12.5, 12.95], [0, 1]) }}>بلوط طبيعي · بدون مات</div>
+          {(() => {
+            const tag = (dots: string[], label: string, o: number, dx: number) => (
+              <div style={{ position: "absolute", top: 1160, left: 0, right: 0, display: "flex", justifyContent: "center", opacity: o, transform: `translateX(${dx}px)` }}>
+                <div style={{ display: "flex", alignItems: "center", gap: 12, padding: "10px 24px 12px", border: `1.5px solid ${HAIR}`, borderRadius: 40, background: PAPER, direction: "rtl" }}>
+                  <div style={{ display: "flex", gap: 6 }}>{dots.map((c, i) => <div key={i} style={{ width: 22, height: 22, borderRadius: 11, background: c, border: `1px solid ${HAIR}` }} />)}</div>
+                  <div style={{ fontFamily: "TSS", fontWeight: 500, fontSize: 28, color: INK }}>{label}</div>
+                </div></div>);
+            const a = ip(t, [10.3, 10.8], [0, 1]), out1 = ip(t, [12.2, 12.75], [0, 1], IO), in2 = ip(t, [12.45, 13.0], [0, 1], IO);
+            return <>{tag(["#232424", "#D0C9AD"], "أسود رفيع · مات رملي فاتح", a * (1 - out1), -out1 * 120)}
+              {tag(["linear-gradient(115deg,#C9AE8A,#B8986F 45%,#CDB290)"], "بلوط طبيعي · بدون مات", in2, (1 - in2) * 120)}</>;
+          })()}
           <Line t={t} at={10.6} y={1290} size={70} color={INK}>صورتك المختارة.</Line>
           <Line t={t} at={12.95} y={1380} size={70} color={BG} mode="mask">بالتفاصيل التي تناسبك.</Line>
         </div>
@@ -174,8 +187,14 @@ export const OneFilm: React.FC = () => {
               clipPath: s3fade >= 1 ? undefined : "polygon(66.83% 0, 100% 0, 100% 100%, 0 100%, 0 68.67%, 66.83% 68.67%)" }} />
             <Img src={f("001_F3_N_No-Mat_DETAIL.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `scale(${drift(16.1)})`, transformOrigin: "67% 69%",
               opacity: s3fade, clipPath: "polygon(0 0, 66.83% 0, 66.83% 68.67%, 0 68.67%)" }} />
+            <div style={{ position: "absolute", inset: 0, opacity: ip(t, [16.0, 16.6], [0, 1]) * (1 - det2), mixBlendMode: "screen",
+              clipPath: "polygon(66.83% 0, 100% 0, 100% 100%, 0 100%, 0 68.67%, 66.83% 68.67%)",
+              background: `linear-gradient(105deg, transparent ${ip(t, [16.0, 18.4], [-40, 70], Easing.inOut(Easing.sin))}%, rgba(255,240,215,.36) ${ip(t, [16.0, 18.4], [-20, 90], Easing.inOut(Easing.sin))}%, transparent ${ip(t, [16.0, 18.4], [0, 110], Easing.inOut(Easing.sin))}%)` }} />
             <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${(1 - det2) * 100}%)` }}>
               <Img src={f("001_F1_HW6401_Light-Sand_DETAIL.jpg")} style={{ width: "100%", height: "100%", transform: `scale(${drift(18.0)})`, transformOrigin: "67% 69%" }} />
+              <div style={{ position: "absolute", inset: 0, mixBlendMode: "screen", opacity: ip(t, [18.6, 19.2], [0, 1]),
+                clipPath: "polygon(39.5% 0, 100% 0, 100% 100%, 0 100%, 0 38.1%, 39.5% 38.1%)",
+                background: `linear-gradient(105deg, transparent ${ip(t, [18.6, 21.0], [-40, 70], Easing.inOut(Easing.sin))}%, rgba(255,240,215,.3) ${ip(t, [18.6, 21.0], [-20, 90], Easing.inOut(Easing.sin))}%, transparent ${ip(t, [18.6, 21.0], [0, 110], Easing.inOut(Easing.sin))}%)` }} />
             </div>
           </div>
           <div style={{ opacity: 1 - ip(t, [17.8, 18.2], [0, 1], IO) }}>
@@ -190,7 +209,7 @@ export const OneFilm: React.FC = () => {
       {t >= 25.3 && t < 34.0 && <Order t={t} />}
       {/* ---------------- S5: burgundy, calm ---------------- */}
       {t >= 20.9 && t < 26 && (
-        <div style={{ position: "absolute", inset: 0, background: BG, clipPath: `inset(${(1 - bord) * 100}% 0 ${s5out * 100}% 0)` }}>
+        <div style={{ position: "absolute", inset: 0, background: `${BG} url(${f("burgundy_grain.png")})`, clipPath: `inset(${(1 - bord) * 100}% 0 ${s5out * 100}% 0)` }}>
           <div style={{ position: "absolute", top: 994, left: 0, right: 0, textAlign: "center", fontFamily: "TSS", fontWeight: 500, fontSize: 28, color: MUTE_D,
             opacity: ip(t, [22.6, 23.1], [0, 1]) }}><Iso>@filmbymjd</Iso></div>
           <Line t={t} at={22.2} y={1090} size={86} color={IV}>من تصويرنا.</Line>
@@ -206,10 +225,11 @@ export const OneFilm: React.FC = () => {
             return <Img src={f("001_F3_N_No-Mat_STUDIO.jpg")} style={{ position: "absolute", left: finR.x - p.x * sc, top: finR.y - p.y * sc, width: 1200 * sc, height: 1600 * sc,
               clipPath: `inset(${5 * finClip}% ${8.98 * finClip}% ${5 * finClip}% ${8.98 * finClip}%)` }} />;
           })()}
-          <div style={{ position: "absolute", inset: 0, background: BG, clipPath: `inset(${(1 - bord2) * 100}% 0 0 0)` }}>
+          <div style={{ position: "absolute", inset: 0, background: `${BG} url(${f("burgundy_grain.png")})`, clipPath: `inset(${(1 - bord2) * 100}% 0 0 0)` }}>
             <Line t={t} at={36.6} y={700} size={124} color={IV}>لك وحدك.</Line>
             <Img src={staticFile("img/logo-ivory.svg")} style={{ position: "absolute", left: 540 - 210, top: 940, width: 420, height: 420 * LOGO_R,
               opacity: ip(t, [37.4, 38.1], [0, 1]) }} />
+            <div style={{ position: "absolute", top: 1112, left: 540 - ip(t, [37.9, 38.7], [0, 130], IO), width: ip(t, [37.9, 38.7], [0, 260], IO), height: 0, borderTop: `1.5px solid ${MUTE_D}` }} />
             <Line t={t} at={38.3} y={1160} size={40} color={IV} serif={false}>اكتشف الصور المتاحة</Line>
             <Line t={t} at={38.7} y={1222} size={30} color={MUTE_D} serif={false} mode="fade"><Iso>outofonesa.com</Iso></Line>
           </div>
@@ -225,7 +245,7 @@ const Order: React.FC<{ t: number }> = ({ t }) => {
   const tapPhoto = 26.9, tapSize = 28.7, tapFrame = 30.2;
   const room = t < tapSize ? "001_F1_HW6401_Light-Sand_ROOM_40x60.jpg" : t < tapFrame ? "001_F1_HW6401_Light-Sand_ROOM_50x75.jpg" : "001_F3_N_No-Mat_ROOM_50x75.jpg";
   const prev = t < tapSize ? null : t < tapFrame ? "001_F1_HW6401_Light-Sand_ROOM_40x60.jpg" : "001_F1_HW6401_Light-Sand_ROOM_50x75.jpg";
-  const swap = t < tapSize ? 1 : t < tapFrame ? ip(t, [tapSize + 0.05, tapSize + 0.55], [0, 1], IO) : ip(t, [tapFrame + 0.05, tapFrame + 0.55], [0, 1], IO);
+  const swap = t < tapSize ? 1 : t < tapFrame ? ip(t, [tapSize + 0.05, tapSize + 0.35], [0, 1], IO) : ip(t, [tapFrame + 0.05, tapFrame + 0.35], [0, 1], IO);
   const roomO = ip(t, [tapPhoto, tapPhoto + 0.45], [0, 1], IO);
   const row = (at: number) => ({ opacity: ip(t, [at, at + 0.5], [0, 1]), transform: `translateY(${(1 - ip(t, [at, at + 0.5], [0, 1])) * 14}px)` });
   const chip = (on: boolean): React.CSSProperties => ({
@@ -235,6 +255,12 @@ const Order: React.FC<{ t: number }> = ({ t }) => {
     width: 64, height: 64, borderRadius: 32, background: grain ? "linear-gradient(115deg,#C9AE8A,#B8986F 45%,#CDB290)" : c,
     boxShadow: undefined, outline: `3px solid ${on ? BG : "transparent"}`, outlineOffset: 5 });
   const thumbs = ["001", "002", "003", "004"];
+  const ripple = (at: number, x: number, y: number) => {
+    if (t < at || t > at + 0.7) return null;
+    const k = ip(t, [at, at + 0.7], [0, 1]);
+    return <div style={{ position: "absolute", left: x - 45 - 55 * k, top: y - 45 - 55 * k, width: 90 + 110 * k, height: 90 + 110 * k, borderRadius: "50%",
+      border: `2.5px solid ${BG}`, opacity: 0.6 * (1 - k) }} />;
+  };
   return (
     <div style={{ position: "absolute", inset: 0, background: IV, opacity: 1 - outK }}>
       {/* preview */}
@@ -266,6 +292,7 @@ const Order: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ position: "absolute", left: 180, top: 1452, direction: "rtl", ...row(31.3) }}>
         <div style={{ fontFamily: "TSD", fontSize: 58, color: BG }}>واترك الباقي لنا.</div>
       </div>
+      {ripple(tapPhoto, 224, 1210)}{ripple(tapSize, 650, 1406)}{ripple(tapFrame, 774, 1488)}
     </div>
   );
 };
