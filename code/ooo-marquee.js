@@ -15,6 +15,12 @@
     '.ooo-mq .ooo-frame{transform:none!important}' +
     '.ooo-mq .ooo-void--art{transition:transform .6s cubic-bezier(.16,1,.3,1)}' +
     '.ooo-mq figure:hover .ooo-void--art{transform:scale(1.06)}' +
+    // captions centred under each work: number, title, status (Majed, 6 Dec)
+    '.ooo-mq-track>figure{display:flex!important;flex-direction:column;align-items:center;text-align:center!important}' +
+    '.ooo-mq-track>figure>.ooo-frame{align-self:stretch;order:0}.ooo-mq-track>figure>figcaption{display:contents}' +
+    '.ooo-mq-track>figure>figcaption>span:first-child{order:1;margin-top:22px}' +
+    '.ooo-mq-track>figure>.ooo-live__title{order:2;margin:6px 0 4px!important;text-align:center!important}' +
+    '.ooo-mq-track>figure>figcaption>span:last-child{order:3}' +
     '@keyframes ooo-mq{from{transform:translateX(0)}to{transform:translateX(calc(-1 * var(--ooo-mq-w,0px)))}}';
   document.head.appendChild(st);
 
