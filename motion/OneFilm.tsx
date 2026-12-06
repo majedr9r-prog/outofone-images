@@ -87,24 +87,33 @@ export const OneFilm: React.FC = () => {
   const wipe = ip(t, [12.2, 12.85], [1, 0], IO);           // oak comes in from the left edge of the frame
   const showStudio = t >= 9.5 && t < 15.9;
   // ===== S4 15–21: a closer look at the corner
-  const zoom = ip(t, [15.0, 15.8], [0, 1], IO);
-  const det1 = ip(t, [15.45, 15.9], [0, 1], IO);
+  // match cut: the close-up starts small, laid over the oak frame's corner (photo corner 818,1084; face 2 cm = 22 px),
+  // then both grow together around that corner until the close-up fills the screen
+  const zk = ip(t, [15.0, 16.1], [0, 1], IO);
+  const DS = 430 + (1080 - 430) * zk, DL = 530.6 + (0 - 530.6) * zk, DT = 788.7 + (230 - 788.7) * zk;
+  const cx = DL + 0.6683 * DS, cy = DT + 0.6867 * DS, z = DS / 430;
+  const det1 = ip(zk, [0, 0.22], [0, 1]);
+  const s3fade = ip(zk, [0.45, 0.85], [0, 1]);
   const det2 = ip(t, [18.0, 18.6], [0, 1], IO);
   const drift = (a: number) => ip(t, [a, a + 3.2], [1.0, 1.05], Easing.linear);
   // ===== S5 21–25.5: burgundy, the photo whole, «من تصويرنا. / وطلبك عبر سلة.»
   const bord = ip(t, [20.9, 21.55], [0, 1], IO);
-  const s5out = ip(t, [25.3, 25.9], [0, 1], IO);
+  const s5out = ip(t, [25.3, 26.0], [0, 1], IO);
+  // the one photo travels: burgundy wall -> picker preview -> its spot on the room's wall (ROOM 40×60, photo at 510,453 w180 ×0.6)
+  const fly1 = ip(t, [25.3, 26.1], [0, 1], IO), fly2 = ip(t, [26.9, 27.7], [0, 1], IO);
+  const flyR = lerpR(lerpR({ x: 300, y: 250, w: 480 }, { x: 330, y: 371, w: 420 }, fly1), { x: 486, y: 507.8, w: 108 }, fly2);
   // ===== S6 25.5–33: choose — photo, size, frame; the preview follows every tap
   // ===== S7 33–42: the finished work, then «لك وحدك.» + logo + one call
-  const fin = ip(t, [32.8, 33.5], [0, 1], IO);
+  const finK = ip(t, [32.8, 33.9], [0, 1], IO), finClip = 1 - ip(t, [33.4, 34.1], [0, 1], IO);
+  const finR = lerpR({ x: 472.2, y: 487.4, w: 135.6 }, { x: 230, y: 330, w: 620 }, finK);   // ROOM 50×75 oak photo (487,419 w226 ×0.6) -> final
   const bord2 = ip(t, [36.0, 36.7], [0, 1], IO);
 
   return (
     <AbsoluteFill style={{ background: IV, overflow: "hidden" }}>
       {/* ---------------- S1–S3: one photo, one place ---------------- */}
-      {t < 16 && (
-        <div style={{ position: "absolute", inset: 0, transformOrigin: "842px 1108px",
-          transform: `scale(${1 + zoom * 1.6})`, opacity: 1 - det1 }}>
+      {t < 16.2 && (
+        <div style={{ position: "absolute", inset: 0, transformOrigin: "0 0",
+          transform: `translate(${cx - 818 * z}px, ${cy - 1084 * z}px) scale(${z})`, opacity: 1 - s3fade }}>
           {/* paper sheet */}
           <div style={{ position: "absolute", left: pr.x - 34, top: pr.y - 34, width: pr.w + 68, height: pr.w * 1.5 + 68,
             background: PAPER, border: `1.5px solid ${HAIR}`, opacity: paperO }} />
@@ -154,12 +163,19 @@ export const OneFilm: React.FC = () => {
         </div>
       )}
       {/* ---------------- S4: the corner, close ---------------- */}
-      {t >= 15.4 && t < 21.7 && (
+      {t >= 15.0 && t < 21.7 && (
         <>
-          <div style={{ position: "absolute", left: 0, top: 230, width: 1080, height: 1080, overflow: "hidden", opacity: det1 }}>
-            <Img src={f("001_F3_N_No-Mat_DETAIL.jpg")} style={{ width: 1080, height: 1080, transform: `scale(${drift(15.4)})`, transformOrigin: "70% 70%" }} />
+          <div style={{ position: "absolute", left: DL, top: DT, width: DS, height: DS, overflow: "hidden", opacity: det1,
+            // edges feathered while it is still small over the ivory page, hard once it fills the screen
+            WebkitMaskImage: `linear-gradient(to right, transparent, #000 ${14 * (1 - zk)}%, #000 ${100 - 14 * (1 - zk)}%, transparent), linear-gradient(to bottom, transparent, #000 ${14 * (1 - zk)}%, #000 ${100 - 14 * (1 - zk)}%, transparent)`,
+            WebkitMaskComposite: "source-in", maskComposite: "intersect" } as React.CSSProperties}>
+            {/* the close-up's own photo corner (a darker crop) stays hidden until the real photo has gone: only its frame and wall first */}
+            <Img src={f("001_F3_N_No-Mat_DETAIL.jpg")} style={{ width: "100%", height: "100%", transform: `scale(${drift(16.1)})`, transformOrigin: "67% 69%",
+              clipPath: s3fade >= 1 ? undefined : "polygon(66.83% 0, 100% 0, 100% 100%, 0 100%, 0 68.67%, 66.83% 68.67%)" }} />
+            <Img src={f("001_F3_N_No-Mat_DETAIL.jpg")} style={{ position: "absolute", inset: 0, width: "100%", height: "100%", transform: `scale(${drift(16.1)})`, transformOrigin: "67% 69%",
+              opacity: s3fade, clipPath: "polygon(0 0, 66.83% 0, 66.83% 68.67%, 0 68.67%)" }} />
             <div style={{ position: "absolute", inset: 0, clipPath: `inset(0 0 0 ${(1 - det2) * 100}%)` }}>
-              <Img src={f("001_F1_HW6401_Light-Sand_DETAIL.jpg")} style={{ width: 1080, height: 1080, transform: `scale(${drift(18.0)})`, transformOrigin: "70% 70%" }} />
+              <Img src={f("001_F1_HW6401_Light-Sand_DETAIL.jpg")} style={{ width: "100%", height: "100%", transform: `scale(${drift(18.0)})`, transformOrigin: "67% 69%" }} />
             </div>
           </div>
           <div style={{ opacity: 1 - ip(t, [17.8, 18.2], [0, 1], IO) }}>
@@ -170,26 +186,26 @@ export const OneFilm: React.FC = () => {
             <Iso>Canson Photo Lustre</Iso></Line>
         </>
       )}
+      {/* ---------------- S6: choose (under the burgundy curtain) ---------------- */}
+      {t >= 25.3 && t < 34.0 && <Order t={t} />}
       {/* ---------------- S5: burgundy, calm ---------------- */}
       {t >= 20.9 && t < 26 && (
-        <div style={{ position: "absolute", inset: 0, background: BG, clipPath: `inset(${(1 - bord) * 100}% 0 0 0)`,
-          opacity: 1 - s5out }}>
-          <Img src={f("photo.jpg")} style={{ position: "absolute", left: 540 - 240, top: 250, width: 480, height: 720,
-            opacity: ip(t, [21.5, 22.2], [0, 1]) }} />
+        <div style={{ position: "absolute", inset: 0, background: BG, clipPath: `inset(${(1 - bord) * 100}% 0 ${s5out * 100}% 0)` }}>
           <div style={{ position: "absolute", top: 994, left: 0, right: 0, textAlign: "center", fontFamily: "TSS", fontWeight: 500, fontSize: 28, color: MUTE_D,
             opacity: ip(t, [22.6, 23.1], [0, 1]) }}><Iso>@filmbymjd</Iso></div>
           <Line t={t} at={22.2} y={1090} size={86} color={IV}>من تصويرنا.</Line>
           <Line t={t} at={23.4} y={1200} size={86} color={IV} mode="mask">وطلبك عبر سلة.</Line>
         </div>
       )}
-      {/* ---------------- S6: choose ---------------- */}
-      {t >= 25.3 && t < 33.6 && <Order t={t} />}
+      {t >= 21.5 && t < 27.75 && <Photo r={flyR} o={ip(t, [21.5, 22.2], [0, 1])} />}
       {/* ---------------- S7: the work, then «لك وحدك.» ---------------- */}
       {t >= 32.8 && (
         <>
-          <div style={{ position: "absolute", inset: 0, opacity: fin }}>
-            <Studio file="001_F3_N_No-Mat_STUDIO.jpg" mat={0} face={2} r={{ x: 230, y: 330, w: 620 }} />
-          </div>
+          {(() => {   // the oak mockup, clipped to its frame at first (it sits exactly on the room's frame), then opening to its ivory wall
+            const p = studioRect(0, 2), sc = finR.w / p.w;
+            return <Img src={f("001_F3_N_No-Mat_STUDIO.jpg")} style={{ position: "absolute", left: finR.x - p.x * sc, top: finR.y - p.y * sc, width: 1200 * sc, height: 1600 * sc,
+              clipPath: `inset(${5 * finClip}% ${8.98 * finClip}% ${5 * finClip}% ${8.98 * finClip}%)` }} />;
+          })()}
           <div style={{ position: "absolute", inset: 0, background: BG, clipPath: `inset(${(1 - bord2) * 100}% 0 0 0)` }}>
             <Line t={t} at={36.6} y={700} size={124} color={IV}>لك وحدك.</Line>
             <Img src={staticFile("img/logo-ivory.svg")} style={{ position: "absolute", left: 540 - 210, top: 940, width: 420, height: 420 * LOGO_R,
@@ -205,13 +221,12 @@ export const OneFilm: React.FC = () => {
 
 // S6: a clean picker made of the store's real choices; the room preview changes with each tap
 const Order: React.FC<{ t: number }> = ({ t }) => {
-  const inK = ip(t, [25.3, 26.0], [0, 1], IO);
-  const outK = ip(t, [32.8, 33.4], [0, 1], IO);
+  const outK = ip(t, [33.3, 33.9], [0, 1], IO);
   const tapPhoto = 26.9, tapSize = 28.7, tapFrame = 30.2;
   const room = t < tapSize ? "001_F1_HW6401_Light-Sand_ROOM_40x60.jpg" : t < tapFrame ? "001_F1_HW6401_Light-Sand_ROOM_50x75.jpg" : "001_F3_N_No-Mat_ROOM_50x75.jpg";
   const prev = t < tapSize ? null : t < tapFrame ? "001_F1_HW6401_Light-Sand_ROOM_40x60.jpg" : "001_F1_HW6401_Light-Sand_ROOM_50x75.jpg";
   const swap = t < tapSize ? 1 : t < tapFrame ? ip(t, [tapSize + 0.05, tapSize + 0.55], [0, 1], IO) : ip(t, [tapFrame + 0.05, tapFrame + 0.55], [0, 1], IO);
-  const roomO = ip(t, [tapPhoto + 0.1, tapPhoto + 0.6], [0, 1], IO);
+  const roomO = ip(t, [tapPhoto, tapPhoto + 0.45], [0, 1], IO);
   const row = (at: number) => ({ opacity: ip(t, [at, at + 0.5], [0, 1]), transform: `translateY(${(1 - ip(t, [at, at + 0.5], [0, 1])) * 14}px)` });
   const chip = (on: boolean): React.CSSProperties => ({
     padding: "10px 24px 12px", borderRadius: 40, fontFamily: "TSS", fontWeight: 500, fontSize: 34, direction: "ltr", unicodeBidi: "isolate",
@@ -221,10 +236,9 @@ const Order: React.FC<{ t: number }> = ({ t }) => {
     boxShadow: undefined, outline: `3px solid ${on ? BG : "transparent"}`, outlineOffset: 5 });
   const thumbs = ["001", "002", "003", "004"];
   return (
-    <div style={{ position: "absolute", inset: 0, background: IV, clipPath: `inset(0 0 ${(1 - inK) * 100}% 0)`, opacity: 1 - outK }}>
+    <div style={{ position: "absolute", inset: 0, background: IV, opacity: 1 - outK }}>
       {/* preview */}
       <div style={{ position: "absolute", left: 180, top: 236, width: 720, height: 900, overflow: "hidden", background: "#E9DDCB" }}>
-        {t < tapPhoto + 0.6 && <Img src={f("photo.jpg")} style={{ position: "absolute", left: 360 - 210, top: 450 - 315, width: 420, height: 630, opacity: ip(t, [25.6, 26.2], [0, 1]) * (1 - roomO) }} />}
         {prev && <Img src={f(prev)} style={{ position: "absolute", inset: 0, width: 720, height: 900 }} />}
         <Img src={f(room)} style={{ position: "absolute", inset: 0, width: 720, height: 900, opacity: roomO * swap }} />
       </div>
