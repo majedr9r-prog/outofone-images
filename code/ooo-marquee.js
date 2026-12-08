@@ -8,7 +8,7 @@
   var st = document.createElement('style');
   st.textContent =
     '.ooo-frames.ooo-mq{display:block!important;position:relative;overflow:hidden;direction:ltr;padding:28px 0;margin-top:-28px!important;margin-bottom:-28px!important}' +
-    '.ooo-mq-track{display:flex;width:max-content;animation:ooo-mq var(--ooo-mq-d,60s) linear infinite;will-change:transform}' +
+    '.ooo-mq-track{display:flex;width:max-content;animation:ooo-mq var(--ooo-mq-d,60s) linear infinite reverse;will-change:transform}' +
     '.ooo-mq-track:has(figure:hover),.ooo-mq-track.ooo-mq-hold{animation-play-state:paused}' +
     '.ooo-mq-track>figure{direction:rtl;flex:0 0 auto;margin:0!important}' +
     'body.ooo-anim .ooo-frames.ooo-mq figure{transition-delay:0s}' +
