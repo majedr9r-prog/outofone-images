@@ -6,7 +6,8 @@
     {no:'002', id:1127003578, title:'El Carreró'},
     {no:'003', id:1709533476, title:'Tariff & Dale'},
     {no:'004', id:2001191121, title:'Deux Ciels'},
-    {no:'005', id:364866679, title:'Luz de Escalera'}
+    {no:'005', id:364866679, title:'Luz de Escalera'},
+    {no:'006', id:1162633718, title:'Le Ciel en cerise'}
   ];
   var SOLD_PAGE='/acquired/page-1999295694';
   var st=document.createElement('style');
