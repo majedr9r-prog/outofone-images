@@ -28,7 +28,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const img = (n: string) => staticFile(n);
 
 // scene starts (s), on the music's bars / half bars (BAR 3.95 s); the Canson scene has one bar more than v2
-export const S = { s1: 4.0, s2: 9.925, s3: 19.8, s4: 25.725, s5: 33.625, s6: 43.5, s7: 51.4, end: 55.95 };   // v4: S2 has one bar more (the «اقتُني» page)
+export const S = { s1: 4.0, s2: 9.925, s3: 21.775, s4: 29.675, s5: 37.575, s6: 49.425, s7: 57.325, end: 62.125 };   // v6: timed to the voice-over (Ali, ElevenLabs)   // v4: S2 has one bar more (the «اقتُني» page)
 const TR = 0.8;                                   // every scene change takes 0.8 s
 
 type Rect = { x: number; y: number; w: number; h: number; r: number };
@@ -172,9 +172,9 @@ const S2: React.FC<{ t: number }> = ({ t }) => {
   const pin = ip(t, [s + 0.45, s + 1.05], [0, 1], SETTLE);                   // the sheet: one element, short move, then still
   const so = ip(t, [hit - 0.06, hit + 0.06], [0, 1], Easing.linear);
   const press = ip(t, [hit - 0.06, hit + 0.3], [1.03, 1], SETTLE);           // a very light press, then still
-  const sw0 = s + 4.3, backOut = ip(t, [sw0, sw0 + 0.7], [0, 1], IO);
-  const sw = ip(t, [s + 5.8, s + 6.25], [0, 1], IO);
-  const acq = ip(t, [s + 6.1, s + 6.7], [0, 1]);
+  const sw0 = s + 5.4, backOut = ip(t, [sw0, sw0 + 0.7], [0, 1], IO);
+  const sw = ip(t, [s + 6.7, s + 7.15], [0, 1], IO);
+  const acq = ip(t, [s + 7.0, s + 7.6], [0, 1]);
   return (
     <>
       <Logo />
@@ -207,9 +207,9 @@ const S2: React.FC<{ t: number }> = ({ t }) => {
           </div>
           <div dir="rtl" style={{ position: "absolute", right: 40, left: 40, top: 560, fontFamily: "TSS", fontWeight: 500, fontSize: 26, color: MUTE_K }}>{sw > 0.5 ? "انتقل لصفحة «اقتُني»." : "متاح في المتجر."}</div>
         </div>
-        <Line t={t} t0={s + 4.7} text="كل عمل له حالة في المتجر." y={1250} size={40} color={BG} serif out={s + 5.7} />
-        <Line t={t} t0={s + 6.35} text="بعد البيع، ينتقل لصفحة «اقتُني»." y={1250} size={44} color={BG} serif />
-        <Line t={t} t0={s + 6.65} text="ويبقى فيها باسمه، وما ينعرض للبيع مرة ثانية." y={1335} size={32} color={MUTE_K} />
+        <Line t={t} t0={s + 5.8} text="كل عمل له حالة في المتجر." y={1250} size={40} color={BG} serif out={s + 6.6} />
+        <Line t={t} t0={s + 7.05} text="بعد البيع، ينتقل لصفحة «اقتُني»." y={1250} size={44} color={BG} serif />
+        <Line t={t} t0={s + 7.35} text="ويبقى فيها باسمه، وما ينعرض للبيع مرة ثانية." y={1335} size={32} color={MUTE_K} />
       </div>
     </>
   );
@@ -220,7 +220,7 @@ const S3W: Rect = { x: 160, y: 560, w: 760, h: 570, r: 0 };          // the fram
 const TILE = { cols: 7, rows: 6, tw: 92, th: 118, gx: 20, gy: 22 };
 const tileX0 = 540 - (TILE.cols * TILE.tw + (TILE.cols - 1) * TILE.gx) / 2, tileY0 = 560;
 const S3Work: React.FC<{ t: number; o?: number; sc?: number }> = ({ t, o = 1, sc = 1 }) => {
-  const k = S.s3 + 2.9;
+  const k = S.s3 + 3.2;
   const g = ip(t, [k + 0.3, k + 1.2], [0, 1], SETTLE);
   const cx = lerp(tileX0 + 3 * (TILE.tw + TILE.gx) + TILE.tw / 2, S3W.x + S3W.w / 2, g);
   const cy = lerp(tileY0 + 2 * (TILE.th + TILE.gy) + TILE.th / 2, S3W.y + S3W.h / 2, g);
@@ -233,7 +233,7 @@ const S3Work: React.FC<{ t: number; o?: number; sc?: number }> = ({ t, o = 1, sc
   );
 };
 const S3: React.FC<{ t: number }> = ({ t }) => {
-  const s = S.s3, k = s + 2.9;
+  const s = S.s3, k = s + 3.2;
   const tiles = [] as React.ReactNode[];
   for (let r = 0; r < TILE.rows; r++) for (let c = 0; c < TILE.cols; c++) {
     const i = r * TILE.cols + c, a = ip(t, [s + 0.5 + i * 0.022, s + 0.9 + i * 0.022], [0, 1]);
@@ -330,7 +330,7 @@ const S5: React.FC<{ t: number; out: number }> = ({ t, out }) => {
     ["اللون", "أبيض ناصع، يبرز الألوان", "لون الورق يثبت مع السنين"],
     ["يميّزه", "فاز بجائزة ⁦TIPA 2015⁩", "بجودة المتاحف"],
   ];
-  const top = 760, rh = 128, R0 = s + 2.5, RS = 1.3;                  // a row every 1.3 s
+  const top = 760, rh = 128, R0 = s + 2.5, RS = 1.6;                  // a row every 1.3 s
   const rowIn = (i: number) => R0 + i * RS;
   const allOn = ip(t, [rowIn(4) + RS, rowIn(4) + RS + 0.6], [0, 1], IO);
   const band = interpolate(t, [R0, ...[1, 2, 3, 4].flatMap((i) => [rowIn(i) - 0.35, rowIn(i)])],
