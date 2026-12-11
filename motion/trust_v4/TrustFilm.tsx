@@ -28,7 +28,7 @@ const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const img = (n: string) => staticFile(n);
 
 // scene starts (s), on the music's bars / half bars (BAR 3.95 s); the Canson scene has one bar more than v2
-export const S = { s1: 4.0, s2: 9.925, s3: 21.775, s4: 29.675, s5: 37.575, s6: 49.425, s7: 57.325, end: 62.125 };   // v6: timed to the voice-over (Ali, ElevenLabs)   // v4: S2 has one bar more (the «اقتُني» page)
+export const S = { s1: 5.0, s2: 12.9, s3: 24.75, s4: 32.65, s5: 41.55, s6: 55.15, s7: 63.05, end: 68.45 };   // v8: timed to Majed's 8-line script (Mohammed voice)   // v4: S2 has one bar more (the «اقتُني» page)
 const TR = 0.8;                                   // every scene change takes 0.8 s
 
 type Rect = { x: number; y: number; w: number; h: number; r: number };
@@ -330,7 +330,7 @@ const S5: React.FC<{ t: number; out: number }> = ({ t, out }) => {
     ["اللون", "أبيض ناصع، يبرز الألوان", "لون الورق يثبت مع السنين"],
     ["يميّزه", "فاز بجائزة ⁦TIPA 2015⁩", "بجودة المتاحف"],
   ];
-  const top = 760, rh = 128, R0 = s + 2.5, RS = 1.6;                  // a row every 1.3 s
+  const top = 760, rh = 128, R0 = s + 2.5, RS = 1.9;                  // a row every 1.3 s
   const rowIn = (i: number) => R0 + i * RS;
   const allOn = ip(t, [rowIn(4) + RS, rowIn(4) + RS + 0.6], [0, 1], IO);
   const band = interpolate(t, [R0, ...[1, 2, 3, 4].flatMap((i) => [rowIn(i) - 0.35, rowIn(i)])],
