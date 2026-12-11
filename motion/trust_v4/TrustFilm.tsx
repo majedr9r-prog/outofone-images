@@ -83,7 +83,7 @@ const Footer: React.FC<{ o?: number }> = ({ o = 1 }) => (
 );
 
 // ───────── 0 · open: the photo, then it grows its mat and frame; the question ─────────
-const W0 = 760, H0 = Math.round(W0 * 854 / 1280), CY0 = 800;   // 006 is 3:2, shown whole
+const W0 = 500, H0 = 750, CY0 = 800;                          // 001 «بين النخيل، مملكة» is 2:3, shown whole
 const S0Work: React.FC<{ t: number; o?: number; sc?: number }> = ({ t, o = 1, sc = 1 }) => {
   const m = ip(t, [0, 0.8], [12, 0], IO);
   const mat = ip(t, [0.9, 1.6], [0, 40], SETTLE), fr = ip(t, [1.25, 1.95], [0, 16], SETTLE);
@@ -92,7 +92,7 @@ const S0Work: React.FC<{ t: number; o?: number; sc?: number }> = ({ t, o = 1, sc
     <div style={{ position: "absolute", left: 540 - W0 / 2 - mat - fr, top: CY0 - H0 / 2 - mat - fr, width: W0 + 2 * (mat + fr), height: H0 + 2 * (mat + fr),
       background: FRAME_DARK, padding: fr, scale: String(z), opacity: o, clipPath: `inset(${m}% ${m}% ${m}% ${m}%)` }}>
       <div style={{ width: "100%", height: "100%", background: "#F7F1E6", padding: mat }}>
-        <Img src={img("t/w006_photo.jpg")} style={{ width: W0, height: H0, display: "block" }} />
+        <Img src={img("t/w001_photo.jpg")} style={{ width: W0, height: H0, display: "block" }} />
       </div>
     </div>
   );
@@ -257,7 +257,7 @@ const S3: React.FC<{ t: number }> = ({ t }) => {
 
 // ───────── 4 · from the camera to your wall; one photo element becomes the framed work ─────────
 const P_W0 = 800, P_CY = 1040;
-const P_W1 = 620, P_H1 = P_W1 * 854 / 1280;                          // the photo at rest inside the frame
+const P_W1 = 620, P_H1 = P_W1 * 1717 / 2576;                          // the photo at rest inside the frame
 const MAT_W = P_W1 * 80 / 1212, FR_W = P_W1 * 34 / 1212;              // mat and frame in the mockup's real proportions
 const S4: React.FC<{ t: number }> = ({ t }) => {
   const s = S.s4, a = s + 4.0;                                        // the photo starts moving into the frame
@@ -274,7 +274,7 @@ const S4: React.FC<{ t: number }> = ({ t }) => {
   const uiOut = ip(t, [S.s5, S.s5 + 0.3], [1, 0], IO);
   // photo: one element; its size eases from the open photo to its place inside the frame (0.8 s, soft settle)
   const pk = ip(t, [a, a + 0.8], [0, 1], SETTLE);
-  const pw = lerp(P_W0, P_W1, pk), ph = pw * 854 / 1280;
+  const pw = lerp(P_W0, P_W1, pk), ph = pw * 1717 / 2576;        // 002 «El Carreró», 3:2
   const pm = ip(t, [a + 0.2, a + 0.8], [0, 1], SETTLE), pf = ip(t, [a + 0.4, a + 1.0], [0, 1], SETTLE);
   const m = MAT_W * pm, f = FR_W * pf;
   const drift = ip(t, [a + 1.0, S.s5], [1, 1.012], Easing.linear);
@@ -309,7 +309,7 @@ const S4: React.FC<{ t: number }> = ({ t }) => {
               borderImage: `url(${img("t/frame_oak_w006.png")}) 32 stretch` }} />}
             {m > 0.01 && <div style={{ ...rect(m), background: matCol }} />}
             <div style={{ ...rect(0), opacity: ip(t, [s + 1.0, s + 1.6], [0, 1]) }}>
-              <Img src={img("t/w006_photo.jpg")} style={{ width: "100%", height: "100%", display: "block" }} />
+              <Img src={img("t/w002_photo.jpg")} style={{ width: "100%", height: "100%", display: "block" }} />
             </div>
           </div>
         </div>
@@ -385,6 +385,7 @@ const S5: React.FC<{ t: number; out: number }> = ({ t, out }) => {
 };
 
 // ───────── 6 · how to order ─────────
+const THUMBS: [string, number][] = [["006", 300], ["005", 300], ["004", 300], ["003", 133], ["002", 300], ["001", 133]];   // our six works, newest first, whole
 const STEP4: Rect = { x: 1080 - 150 - 100, y: 520 + 3 * 225, w: 100, h: 100, r: 50 };   // the last step's circle (S6 → S7)
 const S6: React.FC<{ t: number }> = ({ t }) => {
   const s = S.s6 + 0.2;                                // enters while the paper comparison leaves (same page)
@@ -414,6 +415,16 @@ const S6: React.FC<{ t: number }> = ({ t }) => {
             <Icon k={st.k} t={t} t0={at(i)} x={1080 - 150 - 80} y={y + 20} s={60} color={on > 0.5 ? IV : BG} dur={0.5} />
             <div dir="rtl" style={{ position: "absolute", right: 290, left: 90, top: y + 4, fontFamily: "TSD", fontSize: 46, color: BG, lineHeight: 1.2 }}>{st.t}</div>
             <div dir="rtl" style={{ position: "absolute", right: 290, left: 90, top: y + 70, fontFamily: "TSS", fontWeight: 500, fontSize: 26, color: MUTE_K }}>{st.d}</div>
+            {i === 0 && (
+              <div style={{ position: "absolute", right: 290, top: y + 118, display: "flex", flexDirection: "row-reverse", gap: 10 }}>
+                {THUMBS.map(([n, w], j) => {
+                  const a = ip(t, [at(0) + 0.1 + j * 0.08, at(0) + 0.5 + j * 0.08], [0, 1]);
+                  const pick = ip(t, [at(0) + 0.9, at(0) + 1.2], [0, 1], IO) * (j === 0 ? 1 : 0);
+                  return <div key={n} style={{ width: w * 0.3, height: 60, opacity: a, translate: `0 ${(1 - a) * 10}px`, outline: `${2 * pick}px solid ${BG}`, outlineOffset: 3 }}>
+                    <Img src={img(`t/th_${n}.jpg`)} style={{ width: "100%", height: "100%", display: "block" }} /></div>;
+                })}
+              </div>
+            )}
             {i === 1 && (
               <div dir="rtl" style={{ position: "absolute", right: 290, top: y + 118, display: "flex", gap: 12, opacity: on }}>
                 {sizes.map((z, j) => {
