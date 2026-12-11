@@ -50,7 +50,11 @@ for j in (1, 2): put('kit22/tick2.wav', S['s6'] + 1.0 + 1.6 + 0.4 + 0.9 * j, -36
 put('sfx9/logo1.wav', S['s7'] + 1.2, -24, 0.0, False, (0.0, 1.9)); put('kit26/pop2.wav', S['s7'] + 2.3, -33)
 
 fx *= 10 ** (6 / 20)                                                              # the whole effects layer sits 6 dB higher
-music = load('/home/claude/motion_trust/audio_v5_music.wav')[:N]
+# v7: modern score from ElevenLabs Music («Fine Print», Majed's account), stretched 3.5 % (pitch kept) so its own ending lands on the film's end
+MUSIC_SRC = '/mnt/user-data/uploads/7aab6e4e-Fine_Print_2026-12-11T163627.wav'
+raw = subprocess.run(['ffmpeg', '-v', 'error', '-i', MUSIC_SRC, '-af', f'atempo={60.0 / D:.5f}', '-f', 'f32le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+music = np.frombuffer(raw, np.float32).reshape(-1, 2).astype(np.float64)[:N]
+music = music / np.sqrt((music[:int(40 * SR)] ** 2).mean()) * 10 ** (-20 / 20)      # sits where the old score sat
 music = np.pad(music, ((0, N - len(music)), (0, 0)))
 vo = np.zeros((N, 2)); lines = json.loads((HERE / 'vo_lines.json').read_text()); placed = []
 for L in lines:
@@ -59,7 +63,7 @@ for L in lines:
     x = load(p); x = x / (np.sqrt((x ** 2).mean()) + 1e-9) * 10 ** (-19 / 20)       # each line to the same loudness
     i = int(L['t'] * SR); x = x[:N - i]; vo[i:i + len(x)] += x; placed.append((L['key'], L['t'], round(L['t'] + len(x) / SR, 2)))
 env = maximum_filter1d(np.abs(vo).max(1), int(.1 * SR)); talk = uniform_filter1d((env > 10 ** (-42 / 20)).astype(float), int(.4 * SR))
-duck = 1 - 0.5 * np.clip(talk * 1.6, 0, 1)                                       # about −6 dB under the voice
+duck = 1 - 0.6 * np.clip(talk * 1.6, 0, 1)                                       # about −8 dB under the voice
 music_d = music * duck[:, None]; fx_d = fx * (1 - 0.3 * np.clip(talk * 1.6, 0, 1))[:, None]
 def finish(x):
     g = 10 ** (-1 / 20) / max(np.abs(x).max(), 1e-9); return x * min(1.0, g)
