@@ -10,7 +10,8 @@
     {no:'006', id:1162633718, title:'Le Ciel en cerise'},
     {no:'007', id:1884429426, title:'دفء'},
     {no:'008', id:1976216815, title:'Off the Lead'},
-    {no:'009', id:1529277479, title:'Who am I'}
+    {no:'009', id:1529277479, title:'Who am I'},
+    {no:'010', id:1935747667, title:'آثار رحمة'}
   ];
   var SOLD_PAGE='/acquired/page-1999295694';
   var st=document.createElement('style');
