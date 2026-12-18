@@ -64,7 +64,11 @@
   // worked out from the brief's spot, so every size stays exactly as before.
   ['kingdom', 'vinyl'].forEach(function (r) { ['landscape', 'portrait'].forEach(function (d) {
     var q = fullView(LAYOUT[r][d]), ref = {}; for (var k in q) ref[k] = q[k];
-    q.scaleRef = ref; q.cx = .5; LAYOUT[r][d] = q;
+    q.scaleRef = ref; q.cx = .5;
+    // Majed (19 Dec, 01:23): camera a little closer (10%), around the work. Room and work grow together, so real sizes hold;
+    // the largest frame still fits inside the picture in every room.
+    q.camZoom = 1.1; q.wallZoom = 1.1; q.wallOriginX = q.cx; q.wallOriginY = q.cy;
+    LAYOUT[r][d] = q;
   }); });
 
   /* ---------- state ---------- */
@@ -112,7 +116,7 @@
     SIZES.forEach(function (sz) { [2, 4.3].forEach(function (f) { [0, MAT_CM].forEach(function (m) {
       variants.push(land ? { widthCm: sz[1], heightCm: sz[0], faceCm: f, matCm: m } : { widthCm: sz[0], heightCm: sz[1], faceCm: f, matCm: m });
     }); }); });
-    var u = sceneScale(plate.scaleRef || plate, variants), g = placement(u, c);
+    var u = sceneScale(plate.scaleRef || plate, variants) * (plate.camZoom || 1), g = placement(u, c);
     var cx = W * plate.cx, cy = H * plate.cy, fw = W * g.frameWidth, fh = H * g.frameHeight;
     var pw = W * g.printWidth, ph = H * g.printHeight, face = W * g.frameEdge, mat = W * g.matEdge;
     var x0 = cx - fw / 2, y0 = cy - fh / 2;
