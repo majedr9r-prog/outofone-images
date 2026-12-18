@@ -50,6 +50,18 @@
     return { x: (W * z - w) / 2 + W * ax * (1 - z), y: (H * z - h) / 2 + H * ay * (1 - z), width: w, height: h };
   }
 
+  // Majed (18 Dec, 21:46): the room must look exactly like his mockups, so the whole picture is shown with no extra zoom.
+  // The wall point (cx, cy) and the cm scale are moved from the zoomed view to the full picture, so the work hangs on
+  // the same spot of the wall at the same real size.
+  function fullView(p) {
+    var b = backdropRect(p, IMG_W, IMG_H, 1, 1.25), q = { wallZoom: 1, wallOriginX: .5, wallOriginY: .5 };
+    var f = backdropRect(q, IMG_W, IMG_H, 1, 1.25);
+    var u = (p.cx - b.x) / b.width, v = (p.cy * 1.25 - b.y) / b.height;
+    return { cx: f.x + u * f.width, cy: (f.y + v * f.height) / 1.25, wallWidthCm: p.wallWidthCm * b.width / f.width,
+      wallZoom: 1, wallOriginX: .5, wallOriginY: .5, maxOuterWidthCm: p.maxOuterWidthCm, maxOuterHeightCm: p.maxOuterHeightCm };
+  }
+  ['kingdom', 'vinyl'].forEach(function (r) { ['landscape', 'portrait'].forEach(function (d) { LAYOUT[r][d] = fullView(LAYOUT[r][d]); }); });
+
   /* ---------- state ---------- */
   var KEY = 'ooo_room_v2';
   var st = { room: 'vinyl', ruler: false };
@@ -79,13 +91,14 @@
   /* ---------- drawing ---------- */
   function strip(ctx, tex, len, face, x, y, angle) {        // one frame side: texture tiled along its length, inner edge on top
     ctx.save(); ctx.translate(x, y); ctx.rotate(angle);
-    var tw = tex.width * face / tex.height;
-    for (var p = 0; p < len; p += tw) ctx.drawImage(tex, p, 0, tw + .5, face);
+    ctx.drawImage(tex, 0, 0, tex.width, tex.height, 0, 0, len, face);   // grain runs along the side, one piece, no seams
     ctx.restore();
   }
   function side(ctx, pts) { ctx.beginPath(); ctx.moveTo(pts[0], pts[1]); for (var i = 2; i < pts.length; i += 2) ctx.lineTo(pts[i], pts[i + 1]); ctx.closePath(); }
+  var FINE = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches, ZOOM = 2.5;
   function render(cv, W, H, plate, bg, tex, photo, c, land) {
     var dpr = Math.min(window.devicePixelRatio || 1, 3);
+    if (FINE) dpr = Math.min(dpr * ZOOM, 2600 / W);        // drawn finer, so the hover zoom stays sharp
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); cv.style.width = W + 'px'; cv.style.height = H + 'px';
     var ctx = cv.getContext('2d'); ctx.setTransform(dpr, 0, 0, dpr, 0, 0); ctx.imageSmoothingQuality = 'high';
     var b = backdropRect(plate, IMG_W, IMG_H, W, H);
@@ -112,24 +125,43 @@
     ctx.save(); side(ctx, [L, T, R, T, R - f, T + f, L + f, T + f]); ctx.clip(); strip(ctx, tex, fw, f, R, T + f, Math.PI); ctx.restore();          // top
     ctx.save(); side(ctx, [L, T, L + f, T + f, L + f, B - f, L, B]); ctx.clip(); strip(ctx, tex, fh, f, L + f, T, Math.PI / 2); ctx.restore();     // left
     ctx.save(); side(ctx, [R, T, R, B, R - f, B - f, R - f, T + f]); ctx.clip(); strip(ctx, tex, fh, f, R - f, B, -Math.PI / 2); ctx.restore();    // right
+    var lw = Math.max(.6, f * .06);
+    ctx.save(); ctx.lineWidth = lw; ctx.lineCap = 'butt';
+    function ln(a, b2, c2, d, col) { ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(a, b2); ctx.lineTo(c2, d); ctx.stroke(); }
+    ln(L + f, T + f, L + f, B - f, 'rgba(255,255,255,.22)'); ln(L + f, T + f, R - f, T + f, 'rgba(255,255,255,.16)');     // inner lip catches the light
+    ln(R - f, T + f, R - f, B - f, 'rgba(0,0,0,.35)'); ln(L + f, B - f, R - f, B - f, 'rgba(0,0,0,.30)');
+    ln(L, T, L, B, 'rgba(255,255,255,.12)'); ln(L, T, R, T, 'rgba(255,255,255,.10)');                                 // outer edge
+    ctx.lineWidth = Math.max(.8, f * .1); ln(R, T, R, B, 'rgba(0,0,0,.28)'); ln(L, B, R, B, 'rgba(0,0,0,.32)');         // frame depth on the shaded sides
+    ctx.lineWidth = Math.max(.5, f * .03);
+    [[L, T, L + f, T + f], [R, T, R - f, T + f], [L, B, L + f, B - f], [R, B, R - f, B - f]].forEach(function (m) { ln(m[0], m[1], m[2], m[3], 'rgba(0,0,0,.28)'); });   // mitre joints
+    ctx.restore();
+    // the frame casts a soft shadow inside, onto the mat or the print (top and left)
+    var sh = Math.max(1.5, f * .35), ix = L + f, iy = T + f, iw = fw - 2 * f, ih = fh - 2 * f, gr;
+    ctx.save(); ctx.beginPath(); ctx.rect(ix, iy, iw, ih); ctx.clip();
+    gr = ctx.createLinearGradient(0, iy, 0, iy + sh); gr.addColorStop(0, 'rgba(0,0,0,.30)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(ix, iy, iw, sh);
+    gr = ctx.createLinearGradient(ix, 0, ix + sh, 0); gr.addColorStop(0, 'rgba(0,0,0,.22)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); ctx.fillStyle = gr; ctx.fillRect(ix, iy, sh, ih);
+    ctx.restore();
     return { g: g, cx: cx, cy: cy, pw: pw, ph: ph, fw: fw, fh: fh };
   }
   function drawRuler(cv, W, H, plate, geo, c) {
     var ctx = cv.getContext('2d'), r = rulerPosition(plate.cx, plate.cy, geo.g.frameWidth, geo.g.frameHeight);
-    var vx = W * r.x, hy = H * r.y, px = geo.cx - geo.pw / 2, py = geo.cy - geo.ph / 2, fs = Math.max(12, Math.min(.034 * W, 16));
+    var vx = W * r.x, hy = H * r.y, px = geo.cx - geo.pw / 2, py = geo.cy - geo.ph / 2, fs = Math.max(9.5, Math.min(.024 * W, 11.5));
+    var ff = (getComputedStyle(document.body).fontFamily || '') + ', system-ui, -apple-system, "Segoe UI", sans-serif';
     ctx.save(); ctx.lineCap = 'butt';
     function line(x1, y1, x2, y2) {
-      ctx.strokeStyle = 'rgba(243,231,213,.95)'; ctx.lineWidth = 3.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
-      ctx.strokeStyle = '#3B172A'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = 'rgba(243,231,213,.85)'; ctx.lineWidth = 2.2; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+      ctx.strokeStyle = '#3B172A'; ctx.lineWidth = .9; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
     }
-    function tick(x, y, horiz) { var t = 5; if (horiz) line(x, y - t, x, y + t); else line(x - t, y, x + t, y); }
+    function tick(x, y, horiz) { var t = 3.5; if (horiz) line(x, y - t, x, y + t); else line(x - t, y, x + t, y); }
     line(vx, py, vx, py + geo.ph); tick(vx, py, false); tick(vx, py + geo.ph, false);          // print height, image edge to edge
     line(px, hy, px + geo.pw, hy); tick(px, hy, true); tick(px + geo.pw, hy, true);           // print width
     function label(txt, x, y) {
-      ctx.font = '500 ' + fs + 'px system-ui, -apple-system, "Segoe UI", sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      var w = ctx.measureText(txt).width + 10, h = fs + 6;
+      ctx.font = '400 ' + fs + 'px ' + ff; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.direction = 'rtl';
+      var w = ctx.measureText(txt).width + fs * 1.1, h = fs + 5, rr = h / 2;
       x = Math.max(w / 2 + 2, Math.min(W - w / 2 - 2, x)); y = Math.max(h / 2 + 2, Math.min(H - h / 2 - 2, y));
-      ctx.fillStyle = 'rgba(243,231,213,.94)'; ctx.fillRect(x - w / 2, y - h / 2, w, h);
+      ctx.fillStyle = 'rgba(243,231,213,.9)'; ctx.beginPath();                              // small rounded tag
+      ctx.moveTo(x - w / 2 + rr, y - h / 2); ctx.arcTo(x + w / 2, y - h / 2, x + w / 2, y + h / 2, rr); ctx.arcTo(x + w / 2, y + h / 2, x - w / 2, y + h / 2, rr);
+      ctx.arcTo(x - w / 2, y + h / 2, x - w / 2, y - h / 2, rr); ctx.arcTo(x - w / 2, y - h / 2, x + w / 2, y - h / 2, rr); ctx.closePath(); ctx.fill();
       ctx.fillStyle = '#3B172A'; ctx.fillText(txt, x, y + .5);
     }
     label(c.heightCm + ' سم', vx, geo.cy);
@@ -143,9 +175,11 @@
     if (!stage || !img || stage.__room) return; stage.__room = 1;
     var wrap = document.createElement('div'); wrap.className = 'ooo-room'; wrap.hidden = true;
     var cv = document.createElement('canvas'); cv.className = 'ooo-room__cv'; cv.setAttribute('role', 'img'); wrap.appendChild(cv);
+    var bar = document.createElement('button'); bar.type = 'button'; bar.className = 'ooo-room__rule'; bar.setAttribute('data-rule', '1');
+    bar.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><rect x="2.5" y="8" width="19" height="8" rx="1.2" fill="none" stroke="currentColor" stroke-width="1.6"/>' +
+      '<path d="M6.5 8v3.2M10 8v2.2M13.5 8v3.2M17 8v2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>';
+    wrap.appendChild(bar);
     stage.appendChild(wrap);
-    var bar = document.createElement('div'); bar.className = 'ooo-cfg__views ooo-room__bar'; bar.hidden = true; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'الغرفة والمقاس');
-    bar.innerHTML = '<button type="button" class="ooo-room__rule" data-rule="1">إظهار المقاس</button>';
     var views = media.querySelector('.ooo-cfg__views'), orig = views && views.querySelector('[data-view="ROOM"]');
     if (!orig) return;
     // «في الغرفة» is replaced by two view buttons; they carry data-view="ROOM", so the configurator handles them as its own room view
@@ -158,20 +192,19 @@
     orig.insertAdjacentElement('afterend', rb.kingdom); orig.insertAdjacentElement('afterend', rb.vinyl);
     orig.hidden = true; orig.classList.add('ooo-room__old');
     if (orig.getAttribute('aria-pressed') === 'true') { orig.setAttribute('aria-pressed', 'false'); rb[st.room].setAttribute('aria-pressed', 'true'); }
-    views.insertAdjacentElement('afterend', bar);
-    var note = document.createElement('p'); note.className = 'ooo-cfg__hint ooo-room__dims'; note.hidden = true; bar.insertAdjacentElement('afterend', note);
+    var note = document.createElement('p'); note.className = 'ooo-cfg__hint ooo-room__dims'; note.hidden = true; views.insertAdjacentElement('afterend', note);
     var seq = 0, lastBox = null;
     function pressed() {
       if (orig.getAttribute('aria-pressed') !== 'true') { rb.vinyl.setAttribute('aria-pressed', st.room === 'vinyl'); rb.kingdom.setAttribute('aria-pressed', st.room === 'kingdom'); }
-      var rr = bar.querySelector('[data-rule]'); rr.setAttribute('aria-pressed', st.ruler); rr.textContent = st.ruler ? 'إخفاء المقاس' : 'إظهار المقاس';
+      bar.setAttribute('aria-pressed', st.ruler); var t = st.ruler ? 'إخفاء المقاس' : 'إظهار المقاس'; bar.setAttribute('aria-label', t); bar.title = t;
     }
-    function off() { wrap.hidden = true; bar.hidden = true; note.hidden = true; img.style.visibility = ''; stage.style.minHeight = ''; }
+    function off() { wrap.hidden = true; note.hidden = true; unzoom(); img.style.visibility = ''; stage.style.minHeight = ''; }
     function draw() {
       var c0 = parse(img.getAttribute('src'));
       if (!c0) { off(); return; }
-      bar.hidden = false; pressed();
+      pressed();
       var my = ++seq, pu = photoUrl(c0.no);
-      if (!pu) { off(); bar.hidden = true; return; }
+      if (!pu) { off(); return; }
       if (wrap.hidden) img.style.visibility = 'hidden';   // no flash of the old room picture while the new one loads
       load(pu).then(function (photo) {
         var land = photo.width > photo.height, dir = land ? 'landscape' : 'portrait', plate = LAYOUT[st.room][dir];
@@ -204,14 +237,21 @@
     }
     function rl(t) { return '\u2067' + t + '\u2069'; }   // same as the configurator's size labels: width on the right, read first
     function fmt(n) { return (Math.round(n * 10) / 10).toString(); }
-    bar.addEventListener('click', function (e) {
-      var b = e.target.closest('button'); if (!b) return; e.preventDefault();
-      st.ruler = !st.ruler;
-      save(); draw();
-    });
+    bar.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); st.ruler = !st.ruler; save(); draw(); });
+    // hover zoom (mouse only): the room and the work grow together around the pointer
+    function unzoom() { cv.style.transform = ''; wrap.classList.remove('is-zoom'); }
+    if (FINE) {
+      wrap.addEventListener('mousemove', function (e) {
+        if (e.target.closest('.ooo-room__rule')) { unzoom(); return; }
+        var r = wrap.getBoundingClientRect();
+        cv.style.transformOrigin = (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px';
+        cv.style.transform = 'scale(' + ZOOM + ')'; wrap.classList.add('is-zoom');
+      });
+      wrap.addEventListener('mouseleave', unzoom);
+    }
     new MutationObserver(draw).observe(img, { attributes: true, attributeFilter: ['src'] });
     img.addEventListener('load', draw); img.addEventListener('error', draw);
-    if (window.ResizeObserver) new ResizeObserver(function () { if (!bar.hidden) draw(); }).observe(stage);
+    if (window.ResizeObserver) new ResizeObserver(function () { if (!wrap.hidden) draw(); }).observe(stage);
     window.addEventListener('orientationchange', function () { setTimeout(draw, 300); });
     draw();
     setTimeout(function () {                              // warm the room pictures so the first click is quick
@@ -222,8 +262,14 @@
     }, 2500);
   }
   var css = document.createElement('style');
-  css.textContent = '.ooo-room{position:absolute;z-index:2;line-height:0;pointer-events:none}.ooo-room[hidden]{display:none!important}' +
-    '.ooo-cfg__views .ooo-room__old{display:none!important}.ooo-room__cv{display:block}.ooo-room__bar{margin-top:2px}.ooo-room__dims{direction:rtl}';
+  css.textContent = '.ooo-room{position:absolute;z-index:2;line-height:0;overflow:hidden}.ooo-room[hidden]{display:none!important}' +
+    '.ooo-cfg__views .ooo-room__old{display:none!important}.ooo-room__cv{display:block;transition:transform .18s ease-out;will-change:transform}' +
+    '@media (hover:hover) and (pointer:fine){.ooo-room{cursor:zoom-in}}' +
+    '.ooo-room__rule{position:absolute;left:10px;bottom:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;' +
+    'background:rgba(243,231,213,.92);color:#3B172A;box-shadow:0 1px 4px rgba(42,15,30,.25);cursor:pointer;transition:opacity .15s}' +
+    '.ooo-room__rule[aria-pressed=true]{background:#3B172A;color:#F3E7D5}.ooo-room__rule:focus-visible{outline:2px solid #3B172A;outline-offset:2px}' +
+    '.ooo-room.is-zoom .ooo-room__rule{opacity:0}.ooo-room__dims{direction:rtl}' +
+    '@media (prefers-reduced-motion:reduce){.ooo-room__cv{transition:none}}';
   document.head.appendChild(css);
   function scan() { var m = document.querySelector('.ooo-cfg__media'); if (m) ui(m); }
   scan(); new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
