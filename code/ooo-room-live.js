@@ -1,5 +1,5 @@
 
-/* ooo-room v3 (day/night rooms: full picture as Majed's mockups, ruler icon, hover zoom, frame detail; 18 Dec 2026; code/ooo-room.js) */
+/* ooo-room v4 (day/night rooms: full picture as Majed's mockups, work centred left-right, ruler icon, zoom on the work only, frame detail; 19 Dec 2026; code/ooo-room.js) */
 window.OOO_ROOM_ASSETS={"rooms":{"kingdom-portrait":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/rooms/kingdom-portrait.webp","kingdom-landscape":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/rooms/kingdom-landscape.webp","vinyl-portrait":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/rooms/vinyl-portrait.webp","vinyl-landscape":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/rooms/vinyl-landscape.webp"},"frames":{"F1":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/frames/F1.webp","F2":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/frames/F2.webp","F3":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/frames/F3.webp","F4":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/frames/F4.webp","F5":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/frames/F5.webp","F6":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/room/frames/F6.webp"},"photos":{"002":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w002/gallery/002_main.jpg","003":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w003/web/003_main_1000x1500.jpg","004":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w004/web/004_main_1500x1000.jpg","005":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w005/web/005_main_1500x1000.jpg","006":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w006/web/006_main_1280x854.jpg","007":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w007/web/007_main_1280x853.jpg","008":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w008/web/008_main_1200x1800.jpg","009":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w009/web/009_main_1500x1000.jpg","010":"https://cdn.jsdelivr.net/gh/majedr9r-prog/outofone-images@2c40995cbe3d48450e6233ca22eb76f7a944f4e6/w010/web/010_main_1000x1500.jpg"}};
 /* ooo-room v2 · «في الغرفة» drawn live (Majed, 18 Dec 2026, package out-of-one-salla v2).
    Two rooms: ليلية = kingdom, نهارية = vinyl; portrait/landscape plate by the photo's shape.
@@ -63,7 +63,12 @@ window.OOO_ROOM_ASSETS={"rooms":{"kingdom-portrait":"https://cdn.jsdelivr.net/gh
     return { cx: f.x + u * f.width, cy: (f.y + v * f.height) / 1.25, wallWidthCm: p.wallWidthCm * b.width / f.width,
       wallZoom: 1, wallOriginX: .5, wallOriginY: .5, maxOuterWidthCm: p.maxOuterWidthCm, maxOuterHeightCm: p.maxOuterHeightCm };
   }
-  ['kingdom', 'vinyl'].forEach(function (r) { ['landscape', 'portrait'].forEach(function (d) { LAYOUT[r][d] = fullView(LAYOUT[r][d]); }); });
+  // Majed (19 Dec): the work hangs in the middle of the picture, left to right. Only the spot moves: the scale is still
+  // worked out from the brief's spot, so every size stays exactly as before.
+  ['kingdom', 'vinyl'].forEach(function (r) { ['landscape', 'portrait'].forEach(function (d) {
+    var q = fullView(LAYOUT[r][d]), ref = {}; for (var k in q) ref[k] = q[k];
+    q.scaleRef = ref; q.cx = .5; LAYOUT[r][d] = q;
+  }); });
 
   /* ---------- state ---------- */
   var KEY = 'ooo_room_v2';
@@ -110,7 +115,7 @@ window.OOO_ROOM_ASSETS={"rooms":{"kingdom-portrait":"https://cdn.jsdelivr.net/gh
     SIZES.forEach(function (sz) { [2, 4.3].forEach(function (f) { [0, MAT_CM].forEach(function (m) {
       variants.push(land ? { widthCm: sz[1], heightCm: sz[0], faceCm: f, matCm: m } : { widthCm: sz[0], heightCm: sz[1], faceCm: f, matCm: m });
     }); }); });
-    var u = sceneScale(plate, variants), g = placement(u, c);
+    var u = sceneScale(plate.scaleRef || plate, variants), g = placement(u, c);
     var cx = W * plate.cx, cy = H * plate.cy, fw = W * g.frameWidth, fh = H * g.frameHeight;
     var pw = W * g.printWidth, ph = H * g.printHeight, face = W * g.frameEdge, mat = W * g.matEdge;
     var x0 = cx - fw / 2, y0 = cy - fh / 2;
@@ -246,7 +251,10 @@ window.OOO_ROOM_ASSETS={"rooms":{"kingdom-portrait":"https://cdn.jsdelivr.net/gh
     if (FINE) {
       wrap.addEventListener('mousemove', function (e) {
         if (e.target.closest('.ooo-room__rule')) { unzoom(); return; }
-        var r = wrap.getBoundingClientRect();
+        var r = wrap.getBoundingClientRect(), fx = window.__oooRoomLast && window.__oooRoomLast.frame, mx = e.clientX - r.left, my = e.clientY - r.top;
+        // the point under the pointer does not move when zooming around it, so the plain frame box can be tested
+        if (!fx || mx < fx[0] || my < fx[1] || mx > fx[0] + fx[2] || my > fx[1] + fx[3]) { unzoom(); wrap.style.cursor = ''; return; }
+        wrap.style.cursor = 'zoom-in';
         cv.style.transformOrigin = (e.clientX - r.left) + 'px ' + (e.clientY - r.top) + 'px';
         cv.style.transform = 'scale(' + ZOOM + ')'; wrap.classList.add('is-zoom');
       });
@@ -267,7 +275,7 @@ window.OOO_ROOM_ASSETS={"rooms":{"kingdom-portrait":"https://cdn.jsdelivr.net/gh
   var css = document.createElement('style');
   css.textContent = '.ooo-room{position:absolute;z-index:2;line-height:0;overflow:hidden}.ooo-room[hidden]{display:none!important}' +
     '.ooo-cfg__views .ooo-room__old{display:none!important}.ooo-room__cv{display:block;transition:transform .18s ease-out;will-change:transform}' +
-    '@media (hover:hover) and (pointer:fine){.ooo-room{cursor:zoom-in}}' +
+
     '.ooo-room__rule{position:absolute;left:10px;bottom:10px;width:34px;height:34px;padding:0;border:0;border-radius:50%;display:flex;align-items:center;justify-content:center;' +
     'background:rgba(243,231,213,.92);color:#3B172A;box-shadow:0 1px 4px rgba(42,15,30,.25);cursor:pointer;transition:opacity .15s}' +
     '.ooo-room__rule[aria-pressed=true]{background:#3B172A;color:#F3E7D5}.ooo-room__rule:focus-visible{outline:2px solid #3B172A;outline-offset:2px}' +
