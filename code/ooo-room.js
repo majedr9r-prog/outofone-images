@@ -172,6 +172,7 @@
       bar.hidden = false; pressed();
       var my = ++seq, pu = photoUrl(c0.no);
       if (!pu) { off(); bar.hidden = true; return; }
+      if (wrap.hidden) img.style.visibility = 'hidden';   // no flash of the old room picture while the new one loads
       load(pu).then(function (photo) {
         var land = photo.width > photo.height, dir = land ? 'landscape' : 'portrait', plate = LAYOUT[st.room][dir];
         return Promise.all([load(A.rooms[st.room + '-' + dir]), load(A.frames[c0.frame])]).then(function (r) {
@@ -213,6 +214,12 @@
     if (window.ResizeObserver) new ResizeObserver(function () { if (!bar.hidden) draw(); }).observe(stage);
     window.addEventListener('orientationchange', function () { setTimeout(draw, 300); });
     draw();
+    setTimeout(function () {                              // warm the room pictures so the first click is quick
+      var c0 = parse(img.getAttribute('src')) || { no: (/work no\.\s*(\d{3})/.exec(document.title) || [])[1] };
+      var pu = c0.no && photoUrl(c0.no); if (pu) load(pu).catch(function () {});
+      Object.keys(A.rooms).forEach(function (k) { load(A.rooms[k]).catch(function () {}); });
+      Object.keys(A.frames).forEach(function (k) { load(A.frames[k]).catch(function () {}); });
+    }, 2500);
   }
   var css = document.createElement('style');
   css.textContent = '.ooo-room{position:absolute;z-index:2;line-height:0;pointer-events:none}.ooo-room[hidden]{display:none!important}' +
