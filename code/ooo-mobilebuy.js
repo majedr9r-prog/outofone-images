@@ -73,7 +73,7 @@
     box.addEventListener('change', function () { setTimeout(sync, 0); });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) {
       document.body.classList.toggle('ooo-mb-on', !e[e.length - 1].isIntersecting && box.isConnected);
-    }, { rootMargin: '0px 0px -84px 0px' }).observe(own);
+    }, { rootMargin: '0px 0px -150px 0px' }).observe(own);
     return true;
   }
   var t0 = Date.now(), t = setInterval(function () {
