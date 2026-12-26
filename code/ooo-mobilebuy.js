@@ -1,7 +1,8 @@
 /* ooo-mobilebuy (26 Dec 2026): work pages on phones only.
    - promise line under the price; the long «السعر الأولي يشمل» note moves down to the options
    - mat, paper and glass fold into one «خيارات إضافية» row that shows what is chosen
-   - size chips show their price difference, like the frame chips
+   - size chips show their price difference (thin frame), and frame chips show only the frame's own difference
+     at that size, so base + the shown numbers = the total
    - a bar at the bottom keeps the total and «أضف للسلة» in reach while the page's own button is off screen;
      it takes the place of the theme's bottom menu, so it also carries a link to the gallery
    Nothing in the configurator changes: the bar presses its button. Remove this block to undo. */
@@ -22,6 +23,7 @@
       '.ooo-mb-bar{position:fixed;inset-inline:0;bottom:0;z-index:230;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:#F3E7D5;border-top:1px solid rgba(42,15,30,.16);color:#2A0F1E;direction:rtl;transform:translateY(110%);visibility:hidden;transition:transform .25s,visibility 0s .25s}' +
       '.ooo-mb-on .ooo-mb-bar{transform:none;visibility:visible;transition:transform .25s}' +
       '.ooo-mb-on .mobile-bottom-bar,.ooo-mb-on .mobile-bottom-bar-scrim{visibility:hidden}' +
+      '.ooo-mb-on a.wa-s-n{bottom:88px!important}.ooo-cfg__opts label[for^=ooo-size-]{padding:0 11px;gap:5px;font-size:13.5px}' +
       '.ooo-mb-bar span{flex:1}.ooo-mb-bar a{flex:none;width:44px;height:48px;display:grid;place-items:center;margin-inline-end:-10px;color:#2A0F1E}' +
       '.ooo-mb-bar b{display:block;font-size:18px;line-height:1.35;font-weight:600}.ooo-mb-bar small{display:block;font-size:12.5px;line-height:1.5;color:rgba(42,15,30,.68)}' +
       '.ooo-mb-bar button{flex:none;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#3B172A;color:#F3E7D5;font:inherit;font-size:16px;cursor:pointer}' +
@@ -60,17 +62,18 @@
       put(go, own.textContent); go.disabled = own.disabled;
       put(q('small', more), (r && r.value === 'N' ? 'بدون مات' : 'مات ' + pick('mat')) + '، ورق ' + pick('paper') + '، ' + pick('glass'));
       var f = q('input[name="ooo-frame"]:checked', box), fr = C && f && C.frames.filter(function (x) { return x.id === f.value; })[0];
-      if (fr) C.sizes.forEach(function (z) {
-        var i = q('#ooo-size-' + z.id, box), d = i && q('label[for="' + i.id + '"] .ooo-d', box); if (!d) return;
-        var n = C.prices.frame[z.id][fr.group] - C.prices.frame[C.sizes[0].id][fr.group]; put(d, n ? '+' + n : '');
-      });
+      if (!fr) return;
+      function hint(id, n) { var d = q('label[for="' + id + '"] .ooo-d', box); if (d) put(d, n ? '+' + n : ''); }
+      C.sizes.forEach(function (z) { hint('ooo-size-' + z.id, C.prices.frame[z.id].thin); });
+      var z = q('input[name="ooo-size"]:checked', box), P = z && C.prices.frame[z.value];
+      if (P) C.frames.forEach(function (x) { hint('ooo-frame-' + x.id, P[x.group] - P.thin); });
     }
     sync(); new MutationObserver(sync).observe(price, { childList: true, characterData: true, subtree: true });
     new MutationObserver(sync).observe(own, { childList: true, attributes: true, characterData: true, subtree: true });
     box.addEventListener('change', function () { setTimeout(sync, 0); });
     if (window.IntersectionObserver) new IntersectionObserver(function (e) {
       document.body.classList.toggle('ooo-mb-on', !e[e.length - 1].isIntersecting && box.isConnected);
-    }, { rootMargin: '0px 0px -8px 0px' }).observe(own);
+    }, { rootMargin: '0px 0px -84px 0px' }).observe(own);
     return true;
   }
   var t0 = Date.now(), t = setInterval(function () {
