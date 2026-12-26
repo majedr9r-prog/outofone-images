@@ -89,7 +89,7 @@
         '<span class="ooo-acq__title">'+esc(w.title)+'</span>';
       var im=f.querySelector('img.ooo-acq__pic');
       var sim=f.querySelector('.ooo-acq__sw img'), mat=f.querySelector('.ooo-acq__mat');
-      im.crossOrigin='anonymous';
+      im.crossOrigin='anonymous'; im.onerror=function(){ if(im.crossOrigin===null) return; im.crossOrigin=null; im.src=im.src; };   // picture cached without CORS: load it plainly
       im.onload=function(){   // dark corner under the stamp -> ivory stamp
         try{ var c=document.createElement('canvas'); c.width=20; c.height=20; var x=c.getContext('2d');
           x.drawImage(im,0,im.naturalHeight*0.62,im.naturalWidth*0.45,im.naturalHeight*0.38,0,0,20,20);
