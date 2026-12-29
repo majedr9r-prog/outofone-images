@@ -24,7 +24,7 @@
   document.head.appendChild(st);
   var cur=null, pic=null, row=null;
   function idOf(no){ var w=(window.OOO_WORKS||{})[no], m=w&&String(w.url||'').match(/\/p(\d+)/); return m?m[1]:null; }
-  function cached(id){ try{ var c=JSON.parse(sessionStorage.getItem('ooo_st_'+id)||'null'); return c?c.s:null; }catch(e){ return null; } }
+  function cached(id){ try{ var c=JSON.parse(sessionStorage.getItem('ooo_st_'+id)||'null'); return c?(c.s==='ok'&&Date.now()-c.t>600000?null:c.s):null; }catch(e){ return null; } }
   function order(){ var k=Object.keys(window.OOO_WORKS||{}).sort().reverse(); return [FIRST].concat(k.filter(function(n){ return n!==FIRST; })).filter(idOf); }
   function choose(){ var o=order(), i; for(i=0;i<o.length;i++) if(cached(idOf(o[i]))!=='sold') return o[i]; return null; }
   function show(no){
