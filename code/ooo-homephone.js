@@ -7,19 +7,21 @@
   var GALLERY='/'+encodeURIComponent('لوحات-فوتوغرافية')+'/c33270643';
   var st=document.createElement('style');
   st.textContent='.ooo-hp{display:none}@media(max-width:767px){'+
-    '#ooo-home .ooo-hero.ooo-hp-on{min-height:0!important;padding:22px 0 20px!important;background:#F3E7D5!important;color:#2A0F1E!important;display:block!important}'+
+    '#ooo-home .ooo-hero.ooo-hp-on{min-height:0!important;padding:14px 0 20px!important;background:#F3E7D5!important;color:#2A0F1E!important;display:block!important}'+
     '.ooo-hp-on>.ooo-hero__top,.ooo-hp-on>.ooo-wrap:has(.ooo-hero__foot){display:none!important}'+
     '.ooo-hp{display:block;text-align:center}'+
     '.ooo-hp__f{display:inline-block;background:#1A1A1A;padding:8px;line-height:0;max-width:86vw;box-shadow:0 14px 26px -10px rgba(42,15,30,.45)}'+
-    '.ooo-hp__f img{display:block;width:auto;height:auto;max-width:calc(86vw - 16px);max-height:292px;max-height:clamp(230px,44svh,380px);background:#e9dcc8}'+
+    '.ooo-hp__f img{display:block;width:auto;height:auto;max-width:calc(86vw - 16px);max-height:292px;max-height:clamp(220px,43svh,380px);background:#e9dcc8}'+
     '.ooo-hp__f img:not([data-ok]){width:195px;height:292px}'+
     '#ooo-home .ooo-hp-on h1{display:flex!important;justify-content:center;align-items:center;gap:14px;margin:14px 0 0!important;padding:0!important}'+
     '#ooo-home .ooo-hp-on h1>span{display:block!important;margin:0!important;padding:0!important;width:auto!important;line-height:0}'+
+    '#ooo-home .ooo-hp-on h1 .ooo-th{display:block!important;padding:0!important;margin:0!important;width:auto!important}'+
     '#ooo-home .ooo-hp-on h1 svg{height:46px!important;width:auto!important;max-width:42vw;display:block}'+
     '.ooo-hp__c{display:flex!important;flex-direction:row-reverse;align-items:center;justify-content:space-between;gap:14px;margin-top:12px}'+
     '.ooo-hp__n{text-align:right;color:#2A0F1E;font-size:15px;line-height:1.5;min-width:0}'+
     '.ooo-hp__n small{display:block;font-size:12px;direction:ltr;text-align:right}'+
     '.ooo-hp__b,.ooo-hp__b:hover{flex:0 0 auto;background:#3B172A;color:#F3E7D5!important;border-radius:99px;padding:13px 22px;font-size:15px;line-height:1.2;white-space:nowrap}'+
+    '}@media(max-width:767px) and (max-height:640px){.ooo-hp__n{padding-right:58px}'+   // very short screens: the WhatsApp button sits here
     '}@media(min-width:768px){.ooo-hp__c{display:none!important}}';
   document.head.appendChild(st);
   var cur=null, pic=null, row=null;
