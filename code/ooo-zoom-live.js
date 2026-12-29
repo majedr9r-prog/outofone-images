@@ -38,7 +38,7 @@ window.OOO_ZOOM_ASSETS={frames:{F1:'https://cdn.jsdelivr.net/gh/majedr9r-prog/ou
   /* ---------- the viewer ---------- */
   var V = null;
   function open(target) {
-    if (V) return;
+    if (V) { if (V.box.isConnected) return; V.close(); }
     var c0 = choice(); if (!c0) return;
     var box = el('div', 'ooo-z'); box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.setAttribute('aria-label', 'تكبير اللوحة');
     box.innerHTML = '<canvas class="ooo-z__cv" tabindex="0" role="img"></canvas>' +
@@ -51,7 +51,7 @@ window.OOO_ZOOM_ASSETS={frames:{F1:'https://cdn.jsdelivr.net/gh/majedr9r-prog/ou
     var cv = q('canvas', box), ctx = cv.getContext('2d'), last = document.activeElement, html = document.documentElement, ov = html.style.overflow;
     html.style.overflow = 'hidden';
     var st = { c: c0, photo: null, tex: null, s: 1, x: 0, y: 0, W: 0, H: 0, go: target || 'all', raf: 0, anim: 0 };
-    V = { box: box, close: close };
+    V = { box: box, close: close, target: target };
 
     function geo() {
       var p = st.photo, land = !p || p.width > p.height, c = st.c, f = FACE[c.frame] || 2, m = c.mat === 'N' ? 0 : MAT;
@@ -266,7 +266,11 @@ window.OOO_ZOOM_ASSETS={frames:{F1:'https://cdn.jsdelivr.net/gh/majedr9r-prog/ou
     '@media(hover:hover) and (pointer:fine){.ooo-z__pm{position:absolute;left:22px;top:50%;transform:translateY(-50%);display:grid;gap:8px}.ooo-z__pm button{width:44px;height:44px;border:0;border-radius:50%;background:#3B172A;color:#F3E7D5;font-size:22px;line-height:1;cursor:pointer}.ooo-z__pm button:disabled{opacity:.35;cursor:default}}' +
     '@media(prefers-reduced-motion:reduce){.ooo-z__cv{transition:none}}';
   document.head.appendChild(css);
-  var t = 0; function scan() { t = 0; ui(); }
+  var t = 0; function scan() {
+    t = 0; if (!css.isConnected) document.head.appendChild(css);
+    ui();
+    if (V && !V.box.isConnected && q('.ooo-z__in')) { var k = V.st.go; V.close(); open(k); }   // the theme redrew the page under an open viewer: bring it back
+  }
   ui(); new MutationObserver(function () { if (!t) t = setTimeout(scan, 80); }).observe(document.documentElement, { childList: true, subtree: true });
   window.oooZoom = { open: open, get v() { return V; } };
 })();
