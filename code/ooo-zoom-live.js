@@ -239,14 +239,18 @@ window.OOO_ZOOM_ASSETS={frames:{F1:'https://cdn.jsdelivr.net/gh/majedr9r-prog/ou
     sync(true); q('.ooo-z__x', box).focus({ preventScroll: true });
   }
 
+  // caught at the window, first of all: while the theme is still loading it swallows clicks inside the page
+  window.addEventListener('click', function (e) {
+    var t = e.target; if (!t || !t.closest || !t.closest('.ooo-z__in,.ooo-cfg__img') || document.body.classList.contains('ooo-is-sold')) return;
+    var im = q('.ooo-cfg__img'); e.preventDefault(); e.stopPropagation(); open(im && /_DETAIL\./.test(im.getAttribute('src') || '') ? 'frame' : 'all');
+  }, true);
+
   /* ---------- the way in: tap the picture, or the magnifier on it ---------- */
   function ui() {
     var stage = q('.ooo-cfg__stage'), im = q('.ooo-cfg__img'); if (!stage || !im || stage.__zoom || document.body.classList.contains('ooo-is-sold')) return; stage.__zoom = 1;
     var b = el('button', 'ooo-z__in', '<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.4 15.4L20.5 20.5M10.5 7.8v5.4M7.8 10.5h5.4"/></svg><span>كبّر</span>');
     b.type = 'button'; b.setAttribute('aria-label', 'كبّر اللوحة وشوف تفاصيل البرواز والمات'); stage.appendChild(b);
-    function where() { return /_DETAIL\./.test(im.getAttribute('src') || '') ? 'frame' : 'all'; }
-    b.addEventListener('click', function (e) { e.stopPropagation(); open(where()); });
-    im.addEventListener('click', function () { open(where()); }); im.style.cursor = 'zoom-in';
+    im.style.cursor = 'zoom-in';
     setTimeout(function () { Object.keys(A.frames || {}).forEach(function (k) { load(A.frames[k]).catch(function () {}); }); }, 3500);
   }
   var css = el('style'); css.textContent =
