@@ -72,13 +72,13 @@
     attrs(r); var w=document.createTreeWalker(r,5),n; while(n=w.nextNode()){ if(n.nodeType===3) text(n); else attrs(n); }
   }
   var st=document.createElement('style');
-  st.textContent='.ooo-en .ooo-th,.ooo-en .ooo-mq-track>figure,.ooo-en .ooo-room__dims{direction:ltr!important}'+
-    'html.ooo-en body section.ooo-cfg.ooo-cfg,html.ooo-en body .ooo-cfg__media,html.ooo-en body .ooo-mb-bar.ooo-mb-bar,html.ooo-en body .ooo-z.ooo-z,html.ooo-en body .ooo-live.ooo-live,html.ooo-en body .ooo-live__title.ooo-live__title{direction:ltr!important}'+
-    'html.ooo-en body section.ooo-cfg.ooo-cfg{text-align:left}.ooo-en .ooo-live__title{text-align:left}.ooo-en .ooo-mq-track .ooo-live__title{text-align:center}'+
-    '.ooo-en .ooo-acq__tag{right:auto;left:10px}'+
-    '@media(max-width:767px){.ooo-en .ooo-hp__c{flex-direction:row!important}.ooo-en .ooo-hp__n,.ooo-en .ooo-hp__n small{text-align:right}'+   // the button stays clear of WhatsApp
-    '.ooo-en #ooo-home .ooo-head h2 .ooo-th{font-size:min(34px,7.8vw)}.ooo-en #ooo-home p.big .ooo-th{font-size:min(36px,6.4vw)}}';
-  document.head.appendChild(st); document.documentElement.classList.add('ooo-en');
+  st.textContent='html[lang^=en] .ooo-th,html[lang^=en] .ooo-mq-track>figure,html[lang^=en] .ooo-room__dims{direction:ltr!important}'+
+    'html[lang^=en] body section.ooo-cfg.ooo-cfg,html[lang^=en] body .ooo-cfg__media,html[lang^=en] body .ooo-mb-bar.ooo-mb-bar,html[lang^=en] body .ooo-z.ooo-z,html[lang^=en] body .ooo-live.ooo-live,html[lang^=en] body .ooo-live__title.ooo-live__title{direction:ltr!important}'+
+    'html[lang^=en] body section.ooo-cfg.ooo-cfg{text-align:left}html[lang^=en] .ooo-live__title{text-align:left}html[lang^=en] .ooo-mq-track .ooo-live__title{text-align:center}'+
+    'html[lang^=en] .ooo-acq__tag{right:auto;left:10px}'+
+    '@media(max-width:767px){html[lang^=en] .ooo-hp__c{flex-direction:row!important}html[lang^=en] .ooo-hp__n,html[lang^=en] .ooo-hp__n small{text-align:right}'+   // the button stays clear of WhatsApp
+    'html[lang^=en] #ooo-home .ooo-head h2 .ooo-th{font-size:min(34px,7.8vw)}html[lang^=en] #ooo-home p.big .ooo-th{font-size:min(36px,6.4vw)}}';
+  document.head.appendChild(st);
   if(window.OOO_EN_TEST){ // try-out only: on real English pages Salla sets the direction itself
     var dirn=function(){ var h=document.documentElement,b=document.body; if(h.dir!=='ltr') h.dir='ltr'; if(h.lang!=='en') h.lang='en'; if(b&&b.classList.contains('rtl')){ b.classList.remove('rtl'); b.classList.add('ltr'); } }; dirn(); setInterval(dirn,50); }
   new MutationObserver(function(l){ l.forEach(function(m){
