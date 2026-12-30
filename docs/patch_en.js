@@ -3,13 +3,13 @@ window.__oooPatchEn=function(d,layer){
   if(d.includes('/* ooo-en v1')) return {ok:false,why:'already there'};
   const log={}; let o=d;
   const rep=(name,re,to)=>{ let n=0; o=o.replace(re,function(){ n++; return typeof to==='function'?to.apply(null,arguments):to; }); log[name]=n; };
-  const HOME="/^\\/(en\\/?)?$/.test(location.pathname)";
+  const HOME="/^\\/((en|ar)\\/?)?$/.test(location.pathname)";
   rep('home !==',/location\.pathname\s*!==?\s*(['"])\/\1/g,'!'+HOME);
   rep('home ===',/location\.pathname\s*===?\s*(['"])\/\1/g,HOME);
-  rep('search',/location\.pathname\s*!==?\s*(['"])\/search\1/g,"!/^\\/(en\\/)?search\\/?$/.test(location.pathname)");
-  rep('products page',/\/\^\\\/products\\\/\?\$\//g,"/^\\/(en\\/)?products\\/?$/");
+  rep('search',/location\.pathname\s*!==?\s*(['"])\/search\1/g,"!/^\\/((en|ar)\\/)?search\\/?$/.test(location.pathname)");
+  rep('products page',/\/\^\\\/products\\\/\?\$\//g,"/^\\/((en|ar)\\/)?products\\/?$/");
   rep('replace home',/location\.replace\((['"])\/\1\)/g,"location.replace(/^\\/en(\\/|$)/.test(location.pathname)?'/en':'/')");
-  rep('cart pages',/\/\^\\\/\(cart\|checkout\|payment\)\//g,"/^\\/(en\\/)?(cart|checkout|payment)/");
+  rep('cart pages',/\/\^\\\/\(cart\|checkout\|payment\)\//g,"/^\\/((en|ar)\\/)?(cart|checkout|payment)/");
   rep('add-on names',/\/\^\\s\*إضافة\\s\*·/g,"/^\\s*(?:إضافة|Add-on)\\s*·");
   rep('sold card',/\/نفد\//g,"/نفد|sold out|out of stock/i");
   rep('ruler',/label\(\s*([\w$.]+\.(?:heightCm|widthCm))\s*\+\s*(['"]) سم\2/g,(m,v,q)=>"label("+v+"+(/^\\/en(\\/|$)/.test(location.pathname)?' cm':' سم')");
