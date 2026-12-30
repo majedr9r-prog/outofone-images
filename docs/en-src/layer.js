@@ -54,7 +54,7 @@
     return null;
   }
   function text(n){
-    var v=n.nodeValue; if(!v||!AR.test(v)) return; var p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return;
+    var v=n.nodeValue; if(!v) return; if(!AR.test(v)){ if(/[\u2067]/.test(v)) n.nodeValue=v.replace(/[\u2067\u2069]/g,''); return; } var p=n.parentNode; if(!p||/^(SCRIPT|STYLE|TEXTAREA)$/.test(p.nodeName)) return;
     if(p.closest&&p.closest('[data-ooo-ar],.s-cart-summary-count')) return;   // the cart count is written by ooo-cartcount
     var c=(SEEN.get(n)||0)+1; SEEN.set(n,c); if(c>25) return;                  // never fight another script over one word
     var t=tr(v); if(t===null){ MISS[strip(v)]=1; return; }
