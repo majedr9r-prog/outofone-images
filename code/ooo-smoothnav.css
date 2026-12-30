@@ -1,0 +1,5 @@
+/* ooo-smoothnav (2 Dec 2026): moving between pages of the store fades from one page to the next instead of showing a white screen (cross-document view transitions; browsers without support just load as before). On phones the empty photo area is collapsed until the configurator's preview is in. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.22s}
+html{background:#F3E7D5}
+@media(max-width:767px){body.product-single:not(.ooo-cfg-on) .product-gallery{display:none}}

@@ -1,0 +1,16 @@
+/* ooo-wall2 (2 Dec 2026): each work as a framed print: thin black frame right on the photo (no mat), no moving light, no shadow, calm entrance */
+.ooo-void::after{display:none!important;animation:none!important}
+.ooo-frames .ooo-frame{background:none!important;padding:0!important}
+.ooo-frames .ooo-mat{background:none!important;padding:5%!important;aspect-ratio:1/1;display:flex;align-items:center;justify-content:center;container-type:inline-size}
+.ooo-live .ooo-void--art{flex:0 0 auto;width:auto;height:auto;max-width:100%;max-height:100%;background:none;border:clamp(4px,.5vw,7px) solid #1A1A1A!important;padding:0!important;overflow:hidden;line-height:0}
+.ooo-live .ooo-void--art img{width:auto!important;height:auto!important;max-width:100%;max-height:calc(90cqw - 2*clamp(4px,.5vw,7px))!important;box-shadow:none!important}
+.ooo-frames figure:not(.ooo-live) .ooo-void{flex:0 0 auto;width:66%;aspect-ratio:4/5;border:2px dashed rgba(26,26,26,.35)!important;background:none}
+body.ooo-anim .ooo-frames figure{opacity:0;transform:translateY(22px);transition:opacity .9s cubic-bezier(.16,1,.3,1),transform .9s cubic-bezier(.16,1,.3,1)}
+body.ooo-anim .ooo-frames.ooo-in figure{opacity:1;transform:none}
+body.ooo-anim .ooo-frames.ooo-in figure:nth-child(2){transition-delay:.15s}
+body.ooo-anim .ooo-frames.ooo-in figure:nth-child(3){transition-delay:.3s}
+@media (prefers-reduced-motion:reduce){body.ooo-anim .ooo-frames figure{opacity:1;transform:none;transition:none}.ooo-frame{transition:none}}
+/* 4 Dec 2026 — mobile gallery (in the main ooo.css @media(max-width:700px)): was `.ooo-frames figure:last-child{display:none}` (hid the empty 3rd frame),
+   which hid work 003 once it went live. Now: hide only an empty last frame; an odd last live work spans both columns, centred, half width:
+   .ooo-frames figure:last-child:not(.ooo-live){display:none}
+   .ooo-frames figure.ooo-live:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc((100% - clamp(16px,3vw,44px))/2)} */
